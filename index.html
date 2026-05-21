@@ -3,12 +3,9 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Experts Cas Consulting | Progiciels & Formations – N'Djamena, Tchad</title>
-  <meta name="description" content="Experts Cas Consulting — Progiciels Excel, Web, Ebooks PDF, Formations Vidéo. Conseil · Appui · Solutions. N'Djamena, Tchad."/>
-  <meta property="og:title" content="Experts Cas Consulting"/>
-  <meta property="og:description" content="Progiciels, Ebooks, Formations Vidéo — Tchad"/>
-  <meta property="og:type" content="website"/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet"/>
+  <title>Experts Cas Consulting | Progiciels & Formations</title>
+  <meta name="description" content="Experts Cas Consulting — Progiciels Excel & Web, Ebooks PDF, Formations Vidéo. N'Djamena, Tchad."/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -18,1077 +15,682 @@
     button,input,select,textarea{font-family:inherit;}
     textarea{resize:vertical;}
     ::-webkit-scrollbar{width:6px;}
-    ::-webkit-scrollbar-track{background:#f1f1f1;}
     ::-webkit-scrollbar-thumb{background:#C8911A;border-radius:3px;}
     @keyframes spin{to{transform:rotate(360deg)}}
-    @keyframes toastIn{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
-    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-    .page-enter{animation:fadeIn 0.3s ease;}
-    html{scroll-behavior:smooth;}
+    @keyframes toastIn{from{transform:translateY(20px);opacity:0}to{opacity:1;transform:none}}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .fade{animation:fadeIn 0.3s ease;}
   </style>
 </head>
 <body>
 <div id="root"></div>
-
 <script type="text/babel">
-const { useState, useEffect, useRef } = React;
-
-// ═══════════════════════════════════════════════════════════════
-// CONSTANTES
-// ═══════════════════════════════════════════════════════════════
-const ADMIN_PASS = "Admin@2024";
-const WHATSAPP   = "23592732898";
-const WA_DISPLAY = "+235 92 73 28 98";
-const FACEBOOK   = "https://www.facebook.com/profile.php?id=61564645722724";
-const YOUTUBE    = "http://www.youtube.com/@Experts-CasConsulting";
-const EMAIL      = "expertscasconsulting@gmail.com";
-const LOCATION   = "N'Djamena, Tchad";
-
-const C = {
-  navy:"#0B2545", navyD:"#071A33", navyL:"#163766",
-  gold:"#C8911A", goldB:"#E8A822", goldL:"#FDF3DC",
-  green:"#0F7955", greenL:"#E8F7F2",
-  bg:"#F2F5F9", white:"#FFFFFF",
-  text:"#1C2331", textM:"#4A5568", textL:"#718096",
-  border:"#DDE3ED", red:"#C53030", redL:"#FFF5F5",
-  fb:"#1877F2", yt:"#FF0000",
-};
-
-const B = {
-  gold:   {background:`linear-gradient(135deg,${C.goldB},${C.gold})`,color:"#fff",border:"none",borderRadius:9,padding:"0.7rem 1.5rem",fontWeight:700,cursor:"pointer",fontSize:"0.93rem",boxShadow:"0 2px 8px rgba(200,145,26,0.35)"},
-  navy:   {background:C.navy,color:"#fff",border:"none",borderRadius:9,padding:"0.7rem 1.5rem",fontWeight:700,cursor:"pointer",fontSize:"0.93rem"},
+const {useState,useEffect} = React;
+// COULEURS
+const C={navy:"#0B2545",navyD:"#071A33",navyL:"#163766",gold:"#C8911A",goldB:"#E8A822",goldL:"#FDF3DC",green:"#0F7955",greenL:"#E8F7F2",bg:"#F2F5F9",white:"#FFFFFF",text:"#1C2331",textM:"#4A5568",textL:"#718096",border:"#DDE3ED",red:"#C53030",redL:"#FFF5F5",fb:"#1877F2",orange:"#DD6B20"};
+const B={
+  gold:{background:`linear-gradient(135deg,${C.goldB},${C.gold})`,color:"#fff",border:"none",borderRadius:9,padding:"0.7rem 1.5rem",fontWeight:700,cursor:"pointer",fontSize:"0.93rem",boxShadow:"0 2px 8px rgba(200,145,26,0.35)"},
+  navy:{background:C.navy,color:"#fff",border:"none",borderRadius:9,padding:"0.7rem 1.5rem",fontWeight:700,cursor:"pointer",fontSize:"0.93rem"},
   outline:{background:"transparent",color:C.navy,border:`2px solid ${C.navy}`,borderRadius:8,padding:"0.58rem 1.2rem",fontWeight:600,cursor:"pointer",fontSize:"0.88rem"},
-  ghost:  {background:"transparent",color:C.textM,border:`1.5px solid ${C.border}`,borderRadius:6,padding:"0.42rem 0.9rem",fontWeight:500,cursor:"pointer",fontSize:"0.8rem"},
-  wa:     {background:"#25D366",color:"#fff",border:"none",borderRadius:9,padding:"0.7rem 1.5rem",fontWeight:700,cursor:"pointer",fontSize:"0.93rem",display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none"},
-  sm:     (bg,c="#fff")=>({background:bg,color:c,border:"none",borderRadius:6,padding:"0.42rem 0.9rem",fontWeight:600,cursor:"pointer",fontSize:"0.8rem"}),
+  ghost:{background:"transparent",color:C.textM,border:`1.5px solid ${C.border}`,borderRadius:6,padding:"0.42rem 0.9rem",fontWeight:500,cursor:"pointer",fontSize:"0.8rem"},
+  wa:{background:"#25D366",color:"#fff",border:"none",borderRadius:9,padding:"0.7rem 1.5rem",fontWeight:700,cursor:"pointer",fontSize:"0.93rem",display:"inline-flex",alignItems:"center",gap:"0.5rem",textDecoration:"none"},
+  sm:(bg,c="#fff")=>({background:bg,color:c,border:"none",borderRadius:6,padding:"0.42rem 0.9rem",fontWeight:600,cursor:"pointer",fontSize:"0.8rem"}),
 };
-const INP = {width:"100%",border:`1.5px solid ${C.border}`,borderRadius:9,padding:"0.72rem 1rem",fontSize:"0.93rem",outline:"none",boxSizing:"border-box",fontFamily:"inherit",color:C.text,background:"#fff"};
-
-const CATS = ["all","excel","web","ebook","video"];
-const CAT_ICONS = {excel:"📊",web:"🌐",ebook:"📖",video:"🎬"};
-const CLAB = {
-  fr:{all:"Tous",excel:"Progiciel Excel",web:"Progiciel Web",ebook:"Ebook / PDF",video:"Formation Vidéo"},
-  en:{all:"All", excel:"Excel Software", web:"Web Software", ebook:"Ebook / PDF",video:"Video Training"},
+const INP={width:"100%",border:`1.5px solid ${C.border}`,borderRadius:9,padding:"0.72rem 1rem",fontSize:"0.93rem",outline:"none",boxSizing:"border-box",fontFamily:"inherit",color:C.text,background:"#fff"};
+ 
+// PARAMETRES PAR DEFAUT
+const DEF={waNumber:"23592732898",waDisplay:"+235 92 73 28 98",email:"expertscasconsulting@gmail.com",facebook:"https://www.facebook.com/profile.php?id=61564645722724",youtube:"http://www.youtube.com/@Experts-CasConsulting",location:"N'Djamena, Tchad",logoUrl:"",adminPass:"Admin@2024",cloudKey:"",binProds:"",binOrders:""};
+const loadCfg=()=>{try{const s=localStorage.getItem("ecc-cfg");return s?{...DEF,...JSON.parse(s)}:DEF;}catch{return DEF;}};
+ 
+// CLOUD SYNC (JSONBin.io)
+const cloudRead=async(binId,key)=>{try{const r=await fetch(`https://api.jsonbin.io/v3/b/${binId}/latest`,{headers:{"X-Master-Key":key}});if(!r.ok)return null;const d=await r.json();return d.record;}catch{return null;}};
+const cloudWrite=async(binId,key,data)=>{try{await fetch(`https://api.jsonbin.io/v3/b/${binId}`,{method:"PUT",headers:{"Content-Type":"application/json","X-Master-Key":key},body:JSON.stringify(data)});return true;}catch{return false;}};
+const cloudCreate=async(key,name,data)=>{try{const r=await fetch("https://api.jsonbin.io/v3/b",{method:"POST",headers:{"Content-Type":"application/json","X-Master-Key":key,"X-Bin-Name":name,"X-Bin-Private":"true"},body:JSON.stringify(data)});if(!r.ok)return null;const d=await r.json();return d.metadata.id;}catch{return null;}};
+ 
+// CATEGORIES
+const CATS=["all","excel","web","ebook","video"];
+const CICONS={excel:"📊",web:"🌐",ebook:"📖",video:"🎬"};
+const CLAB={fr:{all:"Tous",excel:"Progiciel Excel",web:"Progiciel Web",ebook:"Ebook / PDF",video:"Formation Vidéo"},en:{all:"All",excel:"Excel Software",web:"Web Software",ebook:"Ebook / PDF",video:"Video Training"}};
+// TRADUCTIONS
+const T={
+fr:{site:"Experts Cas Consulting",slogan:"Conseil · Appui · Solutions",home:"Accueil",catalog:"Catalogue",trackOrder:"Suivi commande",contact:"Contact",heroT:"Progiciels, Formations & Ressources Numériques",heroS:"Progiciels Excel & Web, ebooks PDF, formations vidéo — téléchargeables après vérification du paiement.",cta:"Voir le catalogue",featuredT:"Produits Phares",allProds:"Voir tout le catalogue",addCart:"Ajouter au panier",buyNow:"Commander",viewDetails:"Voir les détails",catTitle:"Catalogue des Produits",cartT:"Mon Panier",empty:"Votre panier est vide.",browse:"Parcourir le catalogue",total:"Total",checkout:"Passer la commande",chkT:"Finaliser la commande",infoT:"Vos informations",fname:"Nom complet *",femail:"Email *",fphone:"Téléphone / WhatsApp *",payT:"Mode de paiement",airtel:"Airtel Money",moov:"Moov Cash",uba:"Virement UBA",payNote:"📱 Les coordonnées de paiement vous seront communiquées via WhatsApp après confirmation de votre commande.",sumT:"Récapitulatif",placeOrder:"✓ Confirmer la commande",fillReq:"Remplissez tous les champs (*)",successT:"Commande enregistrée !",successM:"Merci ! Contactez-nous sur WhatsApp avec votre numéro de commande pour les coordonnées de paiement.",step1:"Notez votre numéro de commande",step2:"Contactez-nous sur WhatsApp",step3:"Effectuez le paiement",step4:"Recevez votre lien de téléchargement",orderNum:"N° de commande :",trackBtn:"Suivre ma commande",backHome:"Retour à l'accueil",trackT:"Suivi de commande",trackL:"Entrez votre numéro de commande",trackPh:"Ex: CMD-ABC123",search:"Rechercher",notFound:"Commande introuvable.",sPending:"⏳ En attente de vérification",sValidated:"✅ Validée — Lien disponible",sRejected:"❌ Rejetée — Contactez-nous",dlBtn:"⬇ Télécharger",dlNote:"Votre lien :",adminT:"Espace Admin",passL:"Mot de passe",loginBtn:"Connexion",wrongPass:"Mot de passe incorrect.",logout:"Déconnexion",dashboard:"Tableau de bord",products:"Produits",orders:"Commandes",settings:"Paramètres",totOrders:"Commandes",revenue:"CA total",pendingC:"En attente",validatedC:"Validées",addProd:"+ Ajouter un produit",pNameFr:"Nom (FR) *",pNameEn:"Nom (EN) *",pDescFr:"Description (FR) *",pDescEn:"Description (EN) *",pPrice:"Prix actuel (FCFA) *",pOldPrice:"Ancien prix barré (FCFA)",pCat:"Catégorie *",pFile:"Lien Google Drive *",pFeat:"Produit phare",pEmoji:"Emoji",save:"Enregistrer",cancel:"Annuler",edit:"Modifier",del:"Supprimer",confirmDel:"Confirmer la suppression ?",customer:"Client",date:"Date",amount:"Montant",method:"Paiement",validate:"✓ Valider",reject:"✗ Rejeter",cancelVal:"↩ Annuler validation",deleteOrder:"🗑 Supprimer",confirmDelOrder:"Supprimer cette commande définitivement ?",reactivate:"↩ Réactiver",copyLink:"Copier lien",copied:"Copié !",allOrders:"Toutes",noOrders:"Aucune commande.",noProds:"Aucun produit.",setTitle:"Paramètres du site",setLogo:"Logo",setContact:"Contacts",setSecurity:"Sécurité",setCloud:"Sync Cloud",logoUrl:"URL de l'image logo",logoUpload:"Ou charger une image depuis votre appareil",waNum:"Numéro WhatsApp (sans + ni espaces)",waDisp:"Affichage WhatsApp",setEmail:"Email",setFb:"Lien Facebook",setYt:"Lien YouTube",setLoc:"Ville / Adresse",curPass:"Mot de passe actuel",newPass:"Nouveau mot de passe",confPass:"Confirmer le nouveau mot de passe",passMatch:"Les mots de passe ne correspondent pas.",passSaved:"✅ Mot de passe mis à jour !",cloudKey:"Clé Master JSONBin.io",binProds:"ID Bin Produits",binOrders:"ID Bin Commandes",testCloud:"Tester la connexion",createBins:"Créer les bins automatiquement",cloudOK:"✅ Connexion réussie !",cloudFail:"❌ Échec. Vérifiez votre clé.",binsCreated:"✅ Bins créés et sauvegardés !",syncNow:"🔄 Synchroniser maintenant",syncOK:"✅ Synchronisé !",syncFail:"❌ Échec de synchronisation.",settingsSaved:"✅ Paramètres enregistrés !",contT:"Contact & Accompagnement",contS:"Accompagnements sur mesure : développement d'applications, comptabilité OHADA.",sTitles:["Progiciels Excel","Progiciels Web","Formations & Accompagnement"],sDescs:["Outils Excel de gestion adaptés à vos besoins spécifiques.","Applications web professionnelles et modernes.","Formations vidéo, ebooks et accompagnement personnalisé."],footer:"© 2025 Experts Cas Consulting — N'Djamena, Tchad. Tous droits réservés.",driveNote:"📁 Fichiers sur Google Drive — lien sécurisé après validation du paiement"},
+en:{site:"Experts Cas Consulting",slogan:"Conseil · Appui · Solutions",home:"Home",catalog:"Catalog",trackOrder:"Track order",contact:"Contact",heroT:"Software, Training & Digital Resources",heroS:"Excel & Web software, ebooks, video training — downloadable after payment verification.",cta:"Browse catalog",featuredT:"Featured Products",allProds:"View full catalog",addCart:"Add to cart",buyNow:"Order now",viewDetails:"View details",catTitle:"Product Catalog",cartT:"My Cart",empty:"Your cart is empty.",browse:"Browse catalog",total:"Total",checkout:"Proceed to checkout",chkT:"Complete your order",infoT:"Your information",fname:"Full name *",femail:"Email *",fphone:"Phone / WhatsApp *",payT:"Payment method",airtel:"Airtel Money",moov:"Moov Cash",uba:"UBA Transfer",payNote:"📱 Payment details will be sent via WhatsApp after your order is confirmed.",sumT:"Order summary",placeOrder:"✓ Confirm order",fillReq:"Fill all required fields (*)",successT:"Order recorded!",successM:"Thank you! Contact us on WhatsApp with your order number to receive payment details.",step1:"Note your order number",step2:"Contact us on WhatsApp",step3:"Make the payment",step4:"Receive your download link",orderNum:"Order #:",trackBtn:"Track my order",backHome:"Back to home",trackT:"Order tracking",trackL:"Enter your order number",trackPh:"E.g.: CMD-ABC123",search:"Search",notFound:"Order not found.",sPending:"⏳ Awaiting verification",sValidated:"✅ Validated — Link available",sRejected:"❌ Rejected — Contact us",dlBtn:"⬇ Download",dlNote:"Your link:",adminT:"Admin Panel",passL:"Password",loginBtn:"Login",wrongPass:"Incorrect password.",logout:"Logout",dashboard:"Dashboard",products:"Products",orders:"Orders",settings:"Settings",totOrders:"Orders",revenue:"Revenue",pendingC:"Pending",validatedC:"Validated",addProd:"+ Add product",pNameFr:"Name (FR) *",pNameEn:"Name (EN) *",pDescFr:"Description (FR) *",pDescEn:"Description (EN) *",pPrice:"Current price (FCFA) *",pOldPrice:"Original crossed-out price (FCFA)",pCat:"Category *",pFile:"Google Drive link *",pFeat:"Featured product",pEmoji:"Emoji",save:"Save",cancel:"Cancel",edit:"Edit",del:"Delete",confirmDel:"Confirm deletion?",customer:"Customer",date:"Date",amount:"Amount",method:"Payment",validate:"✓ Validate",reject:"✗ Reject",cancelVal:"↩ Cancel validation",deleteOrder:"🗑 Delete",confirmDelOrder:"Permanently delete this order?",reactivate:"↩ Reactivate",copyLink:"Copy link",copied:"Copied!",allOrders:"All",noOrders:"No orders.",noProds:"No products.",setTitle:"Site Settings",setLogo:"Logo",setContact:"Contacts",setSecurity:"Security",setCloud:"Cloud Sync",logoUrl:"Logo image URL",logoUpload:"Or upload from your device",waNum:"WhatsApp number (no + or spaces)",waDisp:"WhatsApp display",setEmail:"Email",setFb:"Facebook link",setYt:"YouTube link",setLoc:"City / Address",curPass:"Current password",newPass:"New password",confPass:"Confirm new password",passMatch:"Passwords do not match.",passSaved:"✅ Password updated!",cloudKey:"JSONBin.io Master Key",binProds:"Products Bin ID",binOrders:"Orders Bin ID",testCloud:"Test connection",createBins:"Create bins automatically",cloudOK:"✅ Connection successful!",cloudFail:"❌ Failed. Check your key.",binsCreated:"✅ Bins created and saved!",syncNow:"🔄 Sync now",syncOK:"✅ Synced!",syncFail:"❌ Sync failed.",settingsSaved:"✅ Settings saved!",contT:"Contact & Consulting",contS:"Custom consulting: application development, OHADA accounting.",sTitles:["Excel Software","Web Software","Training & Consulting"],sDescs:["Excel management tools tailored to your needs.","Professional, modern web applications.","Video training, ebooks and personalized support."],footer:"© 2025 Experts Cas Consulting — N'Djamena, Chad. All rights reserved.",driveNote:"📁 Files on Google Drive — secure link after payment validation"},
 };
-
-// ─── TRADUCTIONS ──────────────────────────────────────────────
-const T = {
-fr:{
-  site:"Experts Cas Consulting",slogan:"Conseil · Appui · Solutions",
-  tagline:"Progiciels & Formations Professionnelles — N'Djamena, Tchad",
-  home:"Accueil",catalog:"Catalogue",trackOrder:"Suivi commande",contact:"Contact",
-  heroT:"Progiciels, Formations & Ressources Numériques",
-  heroS:"Progiciels Excel & Web, ebooks, livres PDF, formations vidéo — téléchargeables après vérification du paiement.",
-  cta:"Voir le catalogue",featuredT:"Nos Produits Phares",allProds:"Voir tout le catalogue",
-  addCart:"Ajouter au panier",buyNow:"Commander",viewDetails:"Voir les détails",
-  catTitle:"Catalogue des Produits",
-  cartT:"Mon Panier",empty:"Votre panier est vide.",browse:"Parcourir le catalogue",
-  total:"Total",checkout:"Passer la commande",remove:"Retirer",
-  chkT:"Finaliser la commande",infoT:"Vos informations",
-  fname:"Nom complet *",femail:"Adresse email *",fphone:"Téléphone / WhatsApp *",
-  payT:"Mode de paiement souhaité",
-  airtel:"Airtel Money",moov:"Moov Cash",uba:"Virement UBA",
-  payNote:"📱 Les coordonnées de paiement vous seront communiquées directement via WhatsApp après validation de votre commande.",
-  waBtn:"Contacter sur WhatsApp",waMsgPre:"Bonjour Experts Cas Consulting, j'ai passé une commande",
-  sumT:"Récapitulatif de commande",placeOrder:"✓ Confirmer la commande",
-  fillReq:"Veuillez remplir tous les champs requis (*)",
-  successT:"Commande enregistrée !",
-  successM:"Merci ! Votre commande a bien été enregistrée. Contactez-nous maintenant sur WhatsApp avec votre numéro de commande pour recevoir les coordonnées de paiement.",
-  step1:"Notez votre numéro de commande",step2:"Contactez-nous sur WhatsApp",
-  step3:"Effectuez le paiement",step4:"Recevez votre lien de téléchargement",
-  orderNum:"Numéro de commande :",trackBtn:"Suivre ma commande",backHome:"Retour à l'accueil",
-  trackT:"Suivi de commande",trackL:"Entrez votre numéro de commande",trackPh:"Ex : CMD-ABC123",
-  search:"Rechercher",notFound:"Commande introuvable. Vérifiez le numéro.",
-  sPending:"⏳ En attente de vérification du paiement",
-  sValidated:"✅ Paiement validé — Lien de téléchargement disponible",
-  sRejected:"❌ Paiement rejeté — Contactez-nous sur WhatsApp",
-  dlBtn:"⬇ Télécharger maintenant",dlNote:"Votre lien de téléchargement :",
-  adminT:"Espace Administrateur",passL:"Mot de passe",loginBtn:"Connexion",wrongPass:"Mot de passe incorrect.",
-  logout:"Déconnexion",dashboard:"Tableau de bord",products:"Produits",orders:"Commandes",
-  totOrders:"Commandes totales",revenue:"Chiffre d'affaires",pendingC:"En attente",validatedC:"Validées",
-  addProd:"+ Ajouter un produit",
-  pNameFr:"Nom (Français) *",pNameEn:"Nom (Anglais) *",
-  pDescFr:"Description (Français) *",pDescEn:"Description (Anglais) *",
-  pPrice:"Prix actuel (FCFA) *",pOldPrice:"Ancien prix barré (FCFA)",
-  pCat:"Catégorie *",pFile:"Lien Google Drive *",pFeat:"Produit phare (page d'accueil)",pEmoji:"Emoji",
-  save:"Enregistrer",cancel:"Annuler",edit:"Modifier",del:"Supprimer",confirmDel:"Confirmer la suppression ?",
-  customer:"Client",date:"Date",amount:"Montant",method:"Paiement",
-  status:"Statut",action:"Action",validate:"✓ Valider",reject:"✗ Rejeter",
-  copyLink:"Copier lien",copied:"Copié !",allOrders:"Toutes",
-  noOrders:"Aucune commande.",noProds:"Aucun produit.",
-  contT:"Contact & Accompagnement",
-  contS:"Nous proposons aussi des accompagnements sur mesure. Contactez-nous via WhatsApp, Facebook ou YouTube.",
-  oldPrice:"Prix normal",discount:"Réduction",
-  adminHint:"Mot de passe : Admin@2024",
-  sTitles:["Progiciels Excel","Progiciels Web","Formations & Accompagnement"],
-  sDescs:["Outils Excel de gestion (paie, commercial, stock, comptabilité OHADA…) adaptés à vos besoins.","Applications web professionnelles et modernes, accessibles depuis n'importe quel appareil.","Formations vidéo, ebooks et accompagnement personnalisé pour maîtriser vos outils."],
-  footer:"© 2025 Experts Cas Consulting — N'Djamena, Tchad. Tous droits réservés.",
-  driveNote:"📁 Fichiers sur Google Drive — lien sécurisé après validation du paiement",
-  followUs:"Suivez-nous",
-},
-en:{
-  site:"Experts Cas Consulting",slogan:"Conseil · Appui · Solutions",
-  tagline:"Software & Professional Training — N'Djamena, Chad",
-  home:"Home",catalog:"Catalog",trackOrder:"Track order",contact:"Contact",
-  heroT:"Software, Training & Digital Resources",
-  heroS:"Excel & Web software, ebooks, PDF books, video training — downloadable after payment verification.",
-  cta:"Browse catalog",featuredT:"Featured Products",allProds:"View full catalog",
-  addCart:"Add to cart",buyNow:"Order now",viewDetails:"View details",
-  catTitle:"Product Catalog",
-  cartT:"My Cart",empty:"Your cart is empty.",browse:"Browse catalog",
-  total:"Total",checkout:"Proceed to checkout",remove:"Remove",
-  chkT:"Complete your order",infoT:"Your information",
-  fname:"Full name *",femail:"Email address *",fphone:"Phone / WhatsApp *",
-  payT:"Preferred payment method",
-  airtel:"Airtel Money",moov:"Moov Cash",uba:"UBA Bank Transfer",
-  payNote:"📱 Payment details will be sent to you directly via WhatsApp after your order is confirmed.",
-  waBtn:"Contact on WhatsApp",waMsgPre:"Hello Experts Cas Consulting, I placed an order",
-  sumT:"Order summary",placeOrder:"✓ Confirm order",
-  fillReq:"Please fill all required fields (*)",
-  successT:"Order recorded!",
-  successM:"Thank you! Your order has been recorded. Contact us on WhatsApp now with your order number to receive payment details.",
-  step1:"Note your order number",step2:"Contact us on WhatsApp",
-  step3:"Make the payment",step4:"Receive your download link",
-  orderNum:"Order number:",trackBtn:"Track my order",backHome:"Back to home",
-  trackT:"Order tracking",trackL:"Enter your order number",trackPh:"E.g.: CMD-ABC123",
-  search:"Search",notFound:"Order not found. Please check the number.",
-  sPending:"⏳ Awaiting payment verification",
-  sValidated:"✅ Payment validated — Download link available",
-  sRejected:"❌ Payment rejected — Contact us on WhatsApp",
-  dlBtn:"⬇ Download now",dlNote:"Your download link:",
-  adminT:"Admin Panel",passL:"Password",loginBtn:"Login",wrongPass:"Incorrect password.",
-  logout:"Logout",dashboard:"Dashboard",products:"Products",orders:"Orders",
-  totOrders:"Total orders",revenue:"Revenue",pendingC:"Pending",validatedC:"Validated",
-  addProd:"+ Add product",
-  pNameFr:"Name (French) *",pNameEn:"Name (English) *",
-  pDescFr:"Description (French) *",pDescEn:"Description (English) *",
-  pPrice:"Current price (FCFA) *",pOldPrice:"Crossed-out / Original price (FCFA)",
-  pCat:"Category *",pFile:"Google Drive link *",pFeat:"Featured product (homepage)",pEmoji:"Emoji",
-  save:"Save",cancel:"Cancel",edit:"Edit",del:"Delete",confirmDel:"Confirm deletion?",
-  customer:"Customer",date:"Date",amount:"Amount",method:"Payment",
-  status:"Status",action:"Action",validate:"✓ Validate",reject:"✗ Reject",
-  copyLink:"Copy link",copied:"Copied!",allOrders:"All",
-  noOrders:"No orders.",noProds:"No products.",
-  contT:"Contact & Consulting",
-  contS:"We also offer custom consulting. Contact us via WhatsApp, Facebook or YouTube.",
-  oldPrice:"Normal price",discount:"Discount",
-  adminHint:"Password: Admin@2024",
-  sTitles:["Excel Software","Web Software","Training & Consulting"],
-  sDescs:["Excel management tools (payroll, commercial, inventory, OHADA accounting…) tailored to your needs.","Professional, modern web applications accessible from any device.","Video training, ebooks and personalized support to master your tools."],
-  footer:"© 2025 Experts Cas Consulting — N'Djamena, Chad. All rights reserved.",
-  driveNote:"📁 Files on Google Drive — secure link sent after payment validation",
-  followUs:"Follow us",
-},
-};
-
-// ─── PRODUITS INITIAUX ────────────────────────────────────────
-const INIT_PRODS = [
-  {id:"p1",title_fr:"Progiciel Gestion de Paie Excel",title_en:"Excel Payroll Management Software",
-   desc_fr:"Logiciel Excel complet : bulletins de salaire automatiques, calcul des charges sociales, registre du personnel, suivi des congés. Manuel inclus.",
-   desc_en:"Complete Excel payroll software: automatic payslips, social contribution calculation, staff register, leave tracking. Manual included.",
-   price:25000,originalPrice:40000,category:"excel",fileUrl:"https://drive.google.com/file/d/VOTRE_ID",emoji:"📊",featured:true},
-  {id:"p2",title_fr:"Progiciel Gestion Commerciale Excel",title_en:"Excel Commercial Management",
-   desc_fr:"Devis, factures, bons de livraison, suivi des stocks, tableau de bord des ventes. Entièrement paramétrable.",
-   desc_en:"Quotes, invoices, delivery notes, stock tracking, sales dashboard. Fully customizable.",
-   price:30000,originalPrice:50000,category:"excel",fileUrl:"https://drive.google.com/file/d/VOTRE_ID",emoji:"📈",featured:true},
-  {id:"p3",title_fr:"Progiciel Web Gestion des RH",title_en:"HR Management Web Software",
-   desc_fr:"Application web moderne : dossiers employés, pointage, congés, performance. Accessible depuis n'importe quel appareil.",
-   desc_en:"Modern web application: employee files, attendance, leave, performance. Accessible from any device.",
-   price:80000,originalPrice:120000,category:"web",fileUrl:"https://drive.google.com/file/d/VOTRE_ID",emoji:"🌐",featured:true},
-  {id:"p4",title_fr:"Guide Comptabilité OHADA EBNL (PDF)",title_en:"OHADA EBNL Accounting Guide (PDF)",
-   desc_fr:"Guide PDF 90 pages : plan SYSCOHADA, écritures types, états financiers (bilan, CPC, TAFIRE), cas pratiques.",
-   desc_en:"90-page PDF guide: SYSCOHADA chart, standard entries, financial statements, case studies.",
-   price:8000,originalPrice:15000,category:"ebook",fileUrl:"https://drive.google.com/file/d/VOTRE_ID",emoji:"📖",featured:true},
-  {id:"p5",title_fr:"Formation Excel Avancé (Vidéos HD)",title_en:"Advanced Excel Training (HD Videos)",
-   desc_fr:"12h de tutoriels vidéo HD : tableaux croisés dynamiques, macros VBA, Power Query, formules avancées.",
-   desc_en:"12h of HD video tutorials: pivot tables, VBA macros, Power Query, advanced formulas.",
-   price:20000,originalPrice:35000,category:"video",fileUrl:"https://drive.google.com/file/d/VOTRE_ID",emoji:"🎬",featured:false},
-  {id:"p6",title_fr:"Pack Modèles Comptables OHADA",title_en:"OHADA Accounting Templates Pack",
-   desc_fr:"15 modèles Excel SYSCOHADA : journal, grand-livre, balance, bilan, CPC, TAFIRE. Prêts à l'emploi.",
-   desc_en:"15 SYSCOHADA Excel templates: journal, ledger, trial balance, balance sheet, income statement, TAFIRE.",
-   price:15000,originalPrice:25000,category:"excel",fileUrl:"https://drive.google.com/file/d/VOTRE_ID",emoji:"💼",featured:true},
-  {id:"p7",title_fr:"Formation Création d'Applications Excel",title_en:"Excel Application Development Training",
-   desc_fr:"Créez vos propres outils de gestion Excel : interface VBA, protection, base de données. Idéal pour consultants.",
-   desc_en:"Build your own Excel management tools: VBA interface, protection, database. Ideal for consultants.",
-   price:25000,originalPrice:45000,category:"video",fileUrl:"https://drive.google.com/file/d/VOTRE_ID",emoji:"🎓",featured:false},
+// PRODUITS INITIAUX
+const INIT_PRODS=[
+  {id:"p1",title_fr:"Progiciel Gestion de Paie Excel",title_en:"Excel Payroll Software",desc_fr:"Bulletins de salaire automatiques, calcul des charges sociales, registre du personnel, suivi des congés. Manuel d'utilisation inclus.",desc_en:"Automatic payslips, social contributions, staff register, leave tracking. User manual included.",price:25000,originalPrice:40000,category:"excel",fileUrl:"https://drive.google.com/file/d/VOTRE_ID",emoji:"📊",featured:true},
+  {id:"p2",title_fr:"Progiciel Gestion Commerciale Excel",title_en:"Excel Commercial Management",desc_fr:"Devis, factures, bons de livraison, suivi des stocks, tableau de bord des ventes. Entièrement paramétrable.",desc_en:"Quotes, invoices, delivery notes, stock tracking, sales dashboard. Fully customizable.",price:30000,originalPrice:50000,category:"excel",fileUrl:"https://drive.google.com/file/d/VOTRE_ID",emoji:"📈",featured:true},
+  {id:"p3",title_fr:"Progiciel Web Gestion RH",title_en:"HR Management Web Software",desc_fr:"Application web moderne : dossiers employés, pointage, congés, performance. Accessible depuis tout appareil.",desc_en:"Modern web app: employee files, attendance, leave, performance. Accessible from any device.",price:80000,originalPrice:120000,category:"web",fileUrl:"https://drive.google.com/file/d/VOTRE_ID",emoji:"🌐",featured:true},
+  {id:"p4",title_fr:"Guide Comptabilité OHADA EBNL (PDF)",title_en:"OHADA EBNL Accounting Guide (PDF)",desc_fr:"90 pages : plan SYSCOHADA, écritures types, bilan, CPC, TAFIRE, cas pratiques commentés.",desc_en:"90 pages: SYSCOHADA plan, standard entries, balance sheet, income statement, TAFIRE.",price:8000,originalPrice:15000,category:"ebook",fileUrl:"https://drive.google.com/file/d/VOTRE_ID",emoji:"📖",featured:true},
+  {id:"p5",title_fr:"Formation Excel Avancé (Vidéos HD)",title_en:"Advanced Excel Training (HD Videos)",desc_fr:"12h de vidéos HD : tableaux croisés dynamiques, macros VBA, Power Query, formules avancées.",desc_en:"12h HD videos: pivot tables, VBA macros, Power Query, advanced formulas.",price:20000,originalPrice:35000,category:"video",fileUrl:"https://drive.google.com/file/d/VOTRE_ID",emoji:"🎬",featured:false},
+  {id:"p6",title_fr:"Pack Modèles Comptables OHADA",title_en:"OHADA Accounting Templates Pack",desc_fr:"15 modèles Excel SYSCOHADA : journal, grand-livre, balance, bilan, CPC, TAFIRE. Prêts à l'emploi.",desc_en:"15 SYSCOHADA Excel templates ready to use: journal, ledger, trial balance, balance sheet, TAFIRE.",price:15000,originalPrice:25000,category:"excel",fileUrl:"https://drive.google.com/file/d/VOTRE_ID",emoji:"💼",featured:true},
+  {id:"p7",title_fr:"Formation Création d'Applications Excel",title_en:"Excel Application Development Training",desc_fr:"Créez vos propres outils de gestion Excel : interface VBA, protection, gestion des données. Idéal consultants.",desc_en:"Build your own Excel management tools: VBA interface, protection, data management. Ideal for consultants.",price:25000,originalPrice:45000,category:"video",fileUrl:"https://drive.google.com/file/d/VOTRE_ID",emoji:"🎓",featured:false},
 ];
-
-// ─── HELPERS ──────────────────────────────────────────────────
-const genId  = () => "CMD-" + Math.random().toString(36).slice(2,8).toUpperCase();
-const fmtP   = n  => Number(n).toLocaleString("fr-FR") + " FCFA";
-const fmtD   = d  => new Date(d).toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"});
-const disc   = (o,c) => o>c ? Math.round((1-c/o)*100) : 0;
-const waLink = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
-
-// ─── LOGO COMPONENT ───────────────────────────────────────────
-const Logo = ({size=40}) => (
+ 
+// HELPERS
+const genId=()=>"CMD-"+Math.random().toString(36).slice(2,8).toUpperCase();
+const fmtP=n=>Number(n).toLocaleString("fr-FR")+" FCFA";
+const fmtD=d=>new Date(d).toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"});
+const disc=(o,c)=>o>c?Math.round((1-c/o)*100):0;
+const waLink=(num,msg)=>`https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+ 
+// LOGO SVG PAR DEFAUT
+const LogoSVG=({size=44})=>(
   <svg viewBox="0 0 120 120" width={size} height={size} xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#E8A822"/>
-        <stop offset="100%" stopColor="#C8911A"/>
-      </linearGradient>
-      <linearGradient id="nb" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#0B2545"/>
-        <stop offset="100%" stopColor="#163766"/>
-      </linearGradient>
+      <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#E8A822"/><stop offset="100%" stopColor="#C8911A"/></linearGradient>
+      <linearGradient id="nb2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stopColor="#0B2545"/><stop offset="100%" stopColor="#163766"/></linearGradient>
     </defs>
-    <rect x="2" y="2" width="116" height="116" rx="22" fill="url(#nb)"/>
-    {/* E */}
-    <rect x="18" y="22" width="34" height="8" rx="3" fill="url(#lg)"/>
-    <rect x="18" y="22" width="8" height="76" rx="3" fill="url(#lg)"/>
-    <rect x="18" y="56" width="28" height="7" rx="3" fill="url(#lg)"/>
-    <rect x="18" y="90" width="34" height="8" rx="3" fill="url(#lg)"/>
-    {/* C */}
-    <path d="M68 22 Q52 22 52 60 Q52 98 68 98 L86 98 L86 90 L68 90 Q60 90 60 60 Q60 30 68 30 L86 30 L86 22 Z" fill="url(#lg)"/>
-    <circle cx="90" cy="94" r="6" fill="url(#lg)"/>
+    <rect x="2" y="2" width="116" height="116" rx="22" fill="url(#nb2)"/>
+    <rect x="18" y="22" width="34" height="8" rx="3" fill="url(#lg2)"/>
+    <rect x="18" y="22" width="8" height="76" rx="3" fill="url(#lg2)"/>
+    <rect x="18" y="56" width="28" height="7" rx="3" fill="url(#lg2)"/>
+    <rect x="18" y="90" width="34" height="8" rx="3" fill="url(#lg2)"/>
+    <path d="M68 22 Q52 22 52 60 Q52 98 68 98 L86 98 L86 90 L68 90 Q60 90 60 60 Q60 30 68 30 L86 30 L86 22 Z" fill="url(#lg2)"/>
+    <circle cx="90" cy="94" r="6" fill="url(#lg2)"/>
   </svg>
 );
-
-// ═══════════════════════════════════════════════════════════════
-// APP PRINCIPAL
-// ═══════════════════════════════════════════════════════════════
-function App() {
-  const [lang,      setLang]      = useState("fr");
-  const [page,      setPage]      = useState("home");
-  const [params,    setParams]    = useState({});
-  const [cart,      setCart]      = useState([]);
-  const [products,  setProducts]  = useState([]);
-  const [orders,    setOrders]    = useState([]);
-  const [adminAuth, setAdminAuth] = useState(false);
-  const [adminTab,  setAdminTab]  = useState("dashboard");
-  const [ready,     setReady]     = useState(false);
-  const [toast,     setToast]     = useState(null);
-  const [menuOpen,  setMenuOpen]  = useState(false);
-
-  const t = T[lang];
-
-  // ── Storage (localStorage) ──
-  useEffect(() => {
-    try {
-      const pr = localStorage.getItem("ecc-prods");
-      const or = localStorage.getItem("ecc-orders");
-      const prods = pr ? JSON.parse(pr) : INIT_PRODS;
-      const ords  = or ? JSON.parse(or) : [];
-      setProducts(prods);
-      setOrders(ords);
-      if (!pr) localStorage.setItem("ecc-prods", JSON.stringify(INIT_PRODS));
-    } catch { setProducts(INIT_PRODS); setOrders([]); }
-    setReady(true);
-  }, []);
-
-  const saveProds  = p => { setProducts(p); try { localStorage.setItem("ecc-prods",  JSON.stringify(p)); } catch {} };
-  const saveOrders = o => { setOrders(o);   try { localStorage.setItem("ecc-orders", JSON.stringify(o)); } catch {} };
-
-  const showToast = (msg, ok=true) => { setToast({msg,ok}); setTimeout(()=>setToast(null),3000); };
-  const nav = (pg, ps={}) => { setPage(pg); setParams(ps); setMenuOpen(false); window.scrollTo(0,0); };
-
-  // ── Cart ──
-  const addCart    = id  => { setCart(c=>[...c,id]); showToast(lang==="fr"?"Ajouté au panier ✓":"Added to cart ✓"); };
-  const removeCart = idx => setCart(c=>c.filter((_,i)=>i!==idx));
-  const cartTotal  = cart.reduce((s,id)=>{ const p=products.find(x=>x.id===id); return s+(p?.price||0); },0);
-  const cartCount  = cart.length;
-
-  const placeOrder = form => {
-    const o = {id:genId(),...form,items:[...cart],amount:cartTotal,status:"pending",createdAt:new Date().toISOString(),downloadUrl:null};
-    saveOrders([o,...orders]);
-    setCart([]);
-    nav("success",{orderId:o.id,payMethod:form.payMethod});
-  };
-  const validateOrder = id => {
-    const updated = orders.map(o => {
-      if(o.id!==id) return o;
-      const prod = products.find(p=>o.items?.includes(p.id));
-      return {...o,status:"validated",downloadUrl:prod?.fileUrl||"#",validatedAt:new Date().toISOString()};
-    });
-    saveOrders(updated); showToast(lang==="fr"?"Commande validée ✓":"Order validated ✓");
-  };
-  const rejectOrder = id => { saveOrders(orders.map(o=>o.id===id?{...o,status:"rejected"}:o)); showToast(lang==="fr"?"Commande rejetée":"Order rejected",false); };
-
-  if (!ready) return (
-    <div style={{display:"flex",alignItems:"center",justifyContent:"center",height:"100vh",background:C.navyD,flexDirection:"column",gap:"1rem"}}>
-      <div style={{animation:"spin 1s linear infinite",fontSize:"2rem"}}>⚡</div>
-      <div style={{color:C.gold,fontWeight:700,fontSize:"1rem"}}>Chargement…</div>
-    </div>
-  );
-
-  // ══════════════════════════════════════
-  // PRIX BARRÉ
-  // ══════════════════════════════════════
-  const PriceTag = ({p, big}) => {
-    const pct = disc(p.originalPrice, p.price);
-    return (
-      <div style={{display:"flex",alignItems:"center",gap:"0.5rem",flexWrap:"wrap"}}>
-        {p.originalPrice > p.price && (
-          <span style={{textDecoration:"line-through",color:C.textL,fontSize:big?"1rem":"0.82rem"}}>
-            {fmtP(p.originalPrice)}
-          </span>
-        )}
-        <span style={{color:C.gold,fontWeight:800,fontSize:big?"1.9rem":"1.08rem"}}>
-          {fmtP(p.price)}
-        </span>
-        {pct>0 && (
-          <span style={{background:"linear-gradient(135deg,#C53030,#E53E3E)",color:"#fff",fontSize:"0.7rem",fontWeight:700,padding:"0.18rem 0.52rem",borderRadius:20}}>
-            -{pct}%
-          </span>
-        )}
-      </div>
-    );
-  };
-
-  // ══════════════════════════════════════
-  // CARTE PRODUIT
-  // ══════════════════════════════════════
-  const ProdCard = ({p}) => {
-    const [hov, setHov] = useState(false);
-    return (
-      <div onMouseEnter={()=>setHov(true)} onMouseLeave={()=>setHov(false)}
-        style={{background:C.white,borderRadius:16,boxShadow:hov?"0 10px 32px rgba(11,37,69,0.16)":"0 2px 14px rgba(11,37,69,0.09)",overflow:"hidden",display:"flex",flexDirection:"column",transform:hov?"translateY(-5px)":"none",transition:"all 0.22s"}}>
-        <div style={{background:`linear-gradient(135deg,${C.navy},${C.navyL})`,padding:"2rem",textAlign:"center",fontSize:"3.2rem",position:"relative",minHeight:115,display:"flex",alignItems:"center",justifyContent:"center"}}>
-          {p.emoji}
-          {p.featured && <div style={{position:"absolute",top:10,left:10,background:`linear-gradient(135deg,${C.goldB},${C.gold})`,color:"#fff",fontSize:"0.63rem",fontWeight:700,padding:"0.2rem 0.55rem",borderRadius:20}}>★ {lang==="fr"?"PHARE":"FEATURED"}</div>}
-          {disc(p.originalPrice,p.price)>0 && <div style={{position:"absolute",top:10,right:10,background:"linear-gradient(135deg,#C53030,#E53E3E)",color:"#fff",fontSize:"0.7rem",fontWeight:800,padding:"0.2rem 0.5rem",borderRadius:20}}>-{disc(p.originalPrice,p.price)}%</div>}
-        </div>
-        <div style={{padding:"1.3rem",flex:1,display:"flex",flexDirection:"column"}}>
-          <div style={{fontSize:"0.68rem",color:C.gold,fontWeight:700,textTransform:"uppercase",letterSpacing:1.2,marginBottom:"0.42rem"}}>
-            {CAT_ICONS[p.category]} {CLAB[lang][p.category]}
-          </div>
-          <h3 style={{color:C.text,fontWeight:700,marginBottom:"0.5rem",fontSize:"0.96rem",lineHeight:1.35,flex:1}}>
-            {lang==="fr"?p.title_fr:p.title_en}
-          </h3>
-          <p style={{color:C.textL,fontSize:"0.81rem",marginBottom:"1rem",lineHeight:1.6}}>
-            {(lang==="fr"?p.desc_fr:p.desc_en).slice(0,100)}…
-          </p>
-          <PriceTag p={p}/>
-          <div style={{display:"flex",gap:"0.45rem",marginTop:"1rem"}}>
-            <button onClick={()=>nav("product",{id:p.id})} style={{...B.ghost,flex:1,textAlign:"center",fontSize:"0.78rem"}}>{t.viewDetails}</button>
-            <button onClick={()=>addCart(p.id)} style={{...B.gold,flex:1,textAlign:"center",padding:"0.55rem 0.5rem",fontSize:"0.82rem"}}>{t.addCart}</button>
-          </div>
-        </div>
-      </div>
-    );
-  };
-
-  // ══════════════════════════════════════
-  // HEADER
-  // ══════════════════════════════════════
-  const Header = () => (
-    <header style={{background:C.navyD,color:"#fff",position:"sticky",top:0,zIndex:300,boxShadow:"0 2px 18px rgba(0,0,0,0.45)"}}>
-      <div style={{maxWidth:1140,margin:"0 auto",padding:"0 1rem",display:"flex",alignItems:"center",justifyContent:"space-between",height:68}}>
-        {/* Logo */}
-        <div style={{display:"flex",alignItems:"center",gap:"0.65rem",cursor:"pointer",flexShrink:0}} onClick={()=>nav("home")}>
-          <Logo size={44}/>
-          <div>
-            <div style={{fontWeight:800,fontSize:"0.95rem",color:"#fff",lineHeight:1.15}}>Experts Cas</div>
-            <div style={{fontWeight:800,fontSize:"0.95rem",color:C.goldB,lineHeight:1.15}}>Consulting</div>
-            <div style={{fontSize:"0.58rem",color:"rgba(255,255,255,0.45)",letterSpacing:"0.8px",marginTop:1}}>Conseil · Appui · Solutions</div>
-          </div>
-        </div>
-
-        {/* Nav Desktop */}
-        <nav style={{display:"flex",alignItems:"center",gap:"0.1rem"}}>
-          {[["home",t.home,"🏠"],["catalog",t.catalog,"📦"],["track",t.trackOrder,"🔍"],["contact",t.contact,"📞"]].map(([pg,lbl,ic])=>(
-            <button key={pg} onClick={()=>nav(pg)} style={{background:page===pg?"rgba(200,145,26,0.18)":"transparent",color:page===pg?C.goldB:"rgba(255,255,255,0.82)",border:"none",borderRadius:7,padding:"0.5rem 0.72rem",cursor:"pointer",fontWeight:page===pg?700:500,fontSize:"0.81rem",display:"flex",alignItems:"center",gap:"0.3rem"}}>
-              <span style={{fontSize:"0.72rem"}}>{ic}</span>{lbl}
-            </button>
-          ))}
-          {/* Réseaux */}
-          <a href={FACEBOOK} target="_blank" rel="noreferrer" style={{background:"rgba(24,119,242,0.15)",color:"#4d9bff",borderRadius:7,padding:"0.46rem 0.65rem",textDecoration:"none",fontWeight:800,fontSize:"0.88rem",display:"flex",alignItems:"center"}} title="Facebook">f</a>
-          <a href={YOUTUBE} target="_blank" rel="noreferrer" style={{background:"rgba(255,0,0,0.12)",color:"#ff6b6b",borderRadius:7,padding:"0.46rem 0.62rem",textDecoration:"none",fontWeight:800,fontSize:"0.88rem",display:"flex",alignItems:"center"}} title="YouTube">▶</a>
-          {/* Panier */}
-          <button onClick={()=>nav("cart")} style={{background:cartCount>0?`linear-gradient(135deg,${C.goldB},${C.gold})`:"rgba(255,255,255,0.1)",color:"#fff",border:"none",borderRadius:7,padding:"0.5rem 0.85rem",cursor:"pointer",fontWeight:700,fontSize:"0.82rem",display:"flex",alignItems:"center",gap:"0.35rem",boxShadow:cartCount>0?"0 2px 8px rgba(200,145,26,0.4)":"none"}}>
-            🛒 {cartCount>0&&<span style={{background:C.red,color:"#fff",borderRadius:"50%",width:18,height:18,display:"inline-flex",alignItems:"center",justifyContent:"center",fontSize:"0.67rem",fontWeight:800}}>{cartCount}</span>}
-          </button>
-          {/* Langue */}
-          <button onClick={()=>setLang(l=>l==="fr"?"en":"fr")} style={{background:"rgba(255,255,255,0.07)",color:"rgba(255,255,255,0.85)",border:"1px solid rgba(255,255,255,0.18)",borderRadius:7,padding:"0.42rem 0.7rem",cursor:"pointer",fontSize:"0.76rem",fontWeight:700,marginLeft:"0.2rem"}}>
-            {lang==="fr"?"🇬🇧 EN":"🇫🇷 FR"}
-          </button>
-          <button onClick={()=>{nav("admin");setAdminTab("dashboard");}} style={{background:"transparent",color:"rgba(255,255,255,0.28)",border:"none",borderRadius:6,padding:"0.42rem 0.52rem",cursor:"pointer",fontSize:"0.82rem"}} title="Admin">⚙</button>
-        </nav>
-      </div>
-    </header>
-  );
-
-  // ══════════════════════════════════════
-  // FOOTER
-  // ══════════════════════════════════════
-  const Footer = () => (
-    <footer style={{background:C.navyD,color:"rgba(255,255,255,0.7)",padding:"3rem 1rem 1.5rem"}}>
-      <div style={{maxWidth:1140,margin:"0 auto"}}>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))",gap:"2rem",marginBottom:"2.5rem"}}>
-          {/* Identité */}
-          <div>
-            <div style={{display:"flex",alignItems:"center",gap:"0.55rem",marginBottom:"0.9rem"}}>
-              <Logo size={38}/>
-              <div>
-                <div style={{fontWeight:800,color:"#fff",fontSize:"0.93rem",lineHeight:1.2}}>Experts Cas</div>
-                <div style={{fontWeight:800,color:C.goldB,fontSize:"0.93rem",lineHeight:1.2}}>Consulting</div>
-              </div>
-            </div>
-            <p style={{fontSize:"0.82rem",lineHeight:1.65,marginBottom:"0.5rem"}}>{t.slogan}</p>
-            <p style={{fontSize:"0.8rem",color:"rgba(255,255,255,0.45)"}}>📍 {LOCATION}</p>
-          </div>
-          {/* Nav */}
-          <div>
-            <div style={{fontWeight:700,color:C.gold,marginBottom:"0.8rem",fontSize:"0.85rem",textTransform:"uppercase",letterSpacing:0.8}}>Navigation</div>
-            {[["home",t.home],["catalog",t.catalog],["track",t.trackOrder],["contact",t.contact]].map(([pg,lbl])=>(
-              <div key={pg} onClick={()=>nav(pg)} style={{cursor:"pointer",marginBottom:"0.45rem",fontSize:"0.82rem",color:"rgba(255,255,255,0.65)",display:"flex",gap:"0.4rem",alignItems:"center"}}>
-                <span style={{color:C.gold}}>›</span>{lbl}
-              </div>
-            ))}
-          </div>
-          {/* Contact */}
-          <div>
-            <div style={{fontWeight:700,color:C.gold,marginBottom:"0.8rem",fontSize:"0.85rem",textTransform:"uppercase",letterSpacing:0.8}}>Contact</div>
-            <div style={{display:"flex",flexDirection:"column",gap:"0.55rem",fontSize:"0.82rem"}}>
-              <a href={waLink("Bonjour Experts Cas Consulting, je souhaite des informations.")} target="_blank" rel="noreferrer" style={{color:"#4ade80",textDecoration:"none",display:"flex",gap:"0.4rem",alignItems:"center"}}>💬 {WA_DISPLAY}</a>
-              <a href={`mailto:${EMAIL}`} style={{color:"rgba(255,255,255,0.65)",textDecoration:"none"}}>📧 {EMAIL}</a>
-              <a href={FACEBOOK} target="_blank" rel="noreferrer" style={{color:"#4d9bff",textDecoration:"none",display:"flex",gap:"0.4rem",alignItems:"center"}}>🔵 Facebook</a>
-              <a href={YOUTUBE} target="_blank" rel="noreferrer" style={{color:"#ff6b6b",textDecoration:"none",display:"flex",gap:"0.4rem",alignItems:"center"}}>▶ YouTube</a>
-            </div>
-          </div>
-          {/* Paiement */}
-          <div>
-            <div style={{fontWeight:700,color:C.gold,marginBottom:"0.8rem",fontSize:"0.85rem",textTransform:"uppercase",letterSpacing:0.8}}>{lang==="fr"?"Paiements":"Payments"}</div>
-            {[["📱","Airtel Money"],["📱","Moov Cash"],["🏦","Virement UBA"]].map(([ic,l])=>(
-              <div key={l} style={{display:"flex",gap:"0.5rem",marginBottom:"0.45rem",fontSize:"0.82rem",alignItems:"center"}}>{ic} {l}</div>
-            ))}
-            <div style={{marginTop:"0.6rem",fontSize:"0.76rem",color:"rgba(255,255,255,0.4)",lineHeight:1.5}}>{lang==="fr"?"Coordonnées via WhatsApp":"Details via WhatsApp"}</div>
-          </div>
-        </div>
-        <div style={{borderTop:"1px solid rgba(255,255,255,0.1)",paddingTop:"1.25rem",display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:"1rem",fontSize:"0.77rem"}}>
-          <span>{t.footer}</span>
-          <div style={{display:"flex",gap:"1rem"}}>
-            <a href={FACEBOOK} target="_blank" rel="noreferrer" style={{color:"#4d9bff",textDecoration:"none",fontWeight:700}}>Facebook</a>
-            <a href={YOUTUBE} target="_blank" rel="noreferrer" style={{color:"#ff6b6b",textDecoration:"none",fontWeight:700}}>YouTube</a>
-            <a href={waLink("Bonjour!")} target="_blank" rel="noreferrer" style={{color:"#4ade80",textDecoration:"none",fontWeight:700}}>WhatsApp</a>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
-
-  // ══════════════════════════════════════
-  // PAGE ACCUEIL
-  // ══════════════════════════════════════
-  const HomePage = () => (
-    <div className="page-enter">
-      {/* Hero */}
-      <section style={{background:`linear-gradient(135deg,${C.navyD} 0%,${C.navyL} 100%)`,color:"#fff",padding:"5rem 1rem 4.5rem",textAlign:"center",position:"relative",overflow:"hidden"}}>
-        <div style={{position:"absolute",inset:0,backgroundImage:"radial-gradient(circle at 15% 50%,rgba(200,145,26,0.13) 0%,transparent 55%),radial-gradient(circle at 85% 20%,rgba(200,145,26,0.09) 0%,transparent 45%)"}}/>
-        <div style={{maxWidth:800,margin:"0 auto",position:"relative"}}>
-          <div style={{display:"inline-flex",alignItems:"center",gap:"0.6rem",background:"rgba(200,145,26,0.13)",border:"1px solid rgba(200,145,26,0.3)",borderRadius:20,padding:"0.45rem 1.2rem",fontSize:"0.78rem",color:C.goldB,fontWeight:600,marginBottom:"1.5rem"}}>
-            ⚡ Experts Cas Consulting — {LOCATION}
-          </div>
-          <h1 style={{fontSize:"clamp(1.8rem,4.5vw,3rem)",fontWeight:800,lineHeight:1.15,marginBottom:"1.25rem",letterSpacing:"-0.5px"}}>{t.heroT}</h1>
-          <p style={{fontSize:"1.05rem",color:"rgba(255,255,255,0.75)",lineHeight:1.75,marginBottom:"2.5rem",maxWidth:620,margin:"0 auto 2.5rem"}}>{t.heroS}</p>
-          <div style={{display:"flex",gap:"1rem",justifyContent:"center",flexWrap:"wrap"}}>
-            <button onClick={()=>nav("catalog")} style={{...B.gold,fontSize:"1rem",padding:"0.9rem 2.2rem"}}>{t.cta} →</button>
-            <a href={waLink(lang==="fr"?"Bonjour, je souhaite des informations sur vos produits.":"Hello, I'd like information about your products.")} target="_blank" rel="noreferrer" style={{...B.wa,fontSize:"1rem",padding:"0.9rem 2rem"}}>💬 WhatsApp</a>
-          </div>
-          {/* Réseaux sociaux hero */}
-          <div style={{marginTop:"2rem",display:"flex",gap:"1rem",justifyContent:"center"}}>
-            <a href={FACEBOOK} target="_blank" rel="noreferrer" style={{background:"rgba(24,119,242,0.15)",border:"1px solid rgba(24,119,242,0.3)",color:"#4d9bff",borderRadius:8,padding:"0.45rem 1rem",textDecoration:"none",fontSize:"0.83rem",fontWeight:600,display:"inline-flex",alignItems:"center",gap:"0.4rem"}}>🔵 Facebook</a>
-            <a href={YOUTUBE} target="_blank" rel="noreferrer" style={{background:"rgba(255,0,0,0.1)",border:"1px solid rgba(255,0,0,0.25)",color:"#ff6b6b",borderRadius:8,padding:"0.45rem 1rem",textDecoration:"none",fontSize:"0.83rem",fontWeight:600,display:"inline-flex",alignItems:"center",gap:"0.4rem"}}>▶ YouTube</a>
-          </div>
-        </div>
-      </section>
-
-      {/* Barre avantages */}
-      <section style={{background:`linear-gradient(90deg,${C.gold},${C.goldB})`,padding:"1.1rem 1rem"}}>
-        <div style={{maxWidth:1140,margin:"0 auto",display:"flex",justifyContent:"center",gap:"2.5rem",flexWrap:"wrap"}}>
-          {[["📦",lang==="fr"?"Progiciels & Formations":"Software & Training"],["📁","Google Drive"],["💳","Airtel · Moov · UBA"],["✅",lang==="fr"?"Téléchargement sécurisé":"Secure download"]].map(([ic,l])=>(
-            <div key={l} style={{textAlign:"center",color:"#fff",display:"flex",alignItems:"center",gap:"0.4rem"}}>
-              <span>{ic}</span><span style={{fontWeight:700,fontSize:"0.87rem"}}>{l}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Produits phares */}
-      <section style={{maxWidth:1140,margin:"0 auto",padding:"4rem 1rem 2.5rem"}}>
-        <div style={{textAlign:"center",marginBottom:"2.5rem"}}>
-          <div style={{fontSize:"0.7rem",color:C.gold,fontWeight:700,textTransform:"uppercase",letterSpacing:2.5,marginBottom:"0.5rem"}}>★ {t.featuredT} ★</div>
-          <h2 style={{fontSize:"2rem",fontWeight:800,color:C.text}}>{t.featuredT}</h2>
-        </div>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(275px,1fr))",gap:"1.5rem"}}>
-          {products.filter(p=>p.featured).map(p=><ProdCard key={p.id} p={p}/>)}
-        </div>
-        <div style={{textAlign:"center",marginTop:"2.5rem"}}>
-          <button onClick={()=>nav("catalog")} style={{...B.navy,padding:"0.85rem 2.5rem",fontSize:"1rem"}}>{t.allProds} →</button>
-        </div>
-      </section>
-
-      {/* Services */}
-      <section style={{background:C.navyD,padding:"4rem 1rem"}}>
-        <div style={{maxWidth:1140,margin:"0 auto"}}>
-          <div style={{textAlign:"center",marginBottom:"2.5rem"}}>
-            <h2 style={{fontSize:"1.8rem",fontWeight:800,color:C.white}}>{t.contT}</h2>
-            <p style={{color:"rgba(255,255,255,0.6)",marginTop:"0.75rem",maxWidth:580,margin:"0.75rem auto 0",fontSize:"0.94rem"}}>{t.contS}</p>
-          </div>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(245px,1fr))",gap:"1.5rem"}}>
-            {t.sTitles.map((title,i)=>(
-              <div key={i} style={{background:"rgba(255,255,255,0.05)",border:"1px solid rgba(255,255,255,0.1)",borderRadius:14,padding:"2rem",textAlign:"center"}}>
-                <div style={{fontSize:"2.2rem",marginBottom:"1rem"}}>{["⚙️","🌐","🎯"][i]}</div>
-                <h3 style={{color:C.goldB,fontWeight:700,marginBottom:"0.75rem",fontSize:"1rem"}}>{title}</h3>
-                <p style={{color:"rgba(255,255,255,0.6)",fontSize:"0.86rem",lineHeight:1.65}}>{t.sDescs[i]}</p>
-              </div>
-            ))}
-          </div>
-          <div style={{textAlign:"center",marginTop:"2.5rem",display:"flex",gap:"1rem",justifyContent:"center",flexWrap:"wrap"}}>
-            <a href={waLink(lang==="fr"?"Bonjour, je souhaite un accompagnement.":"Hello, I'd like consulting.")} target="_blank" rel="noreferrer" style={{...B.wa,padding:"0.9rem 2rem"}}>💬 WhatsApp — {WA_DISPLAY}</a>
-            <a href={FACEBOOK} target="_blank" rel="noreferrer" style={{background:C.fb,color:"#fff",border:"none",borderRadius:9,padding:"0.9rem 2rem",fontWeight:700,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:"0.5rem"}}>🔵 Facebook</a>
-            <a href={YOUTUBE} target="_blank" rel="noreferrer" style={{background:"#FF0000",color:"#fff",border:"none",borderRadius:9,padding:"0.9rem 2rem",fontWeight:700,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:"0.5rem"}}>▶ YouTube</a>
-          </div>
-        </div>
-      </section>
-
-      {/* Note Drive */}
-      <div style={{background:C.goldL,padding:"1.1rem",textAlign:"center"}}>
-        <p style={{color:C.gold,fontWeight:600,fontSize:"0.87rem"}}>{t.driveNote}</p>
-      </div>
-    </div>
-  );
-
-  // ══════════════════════════════════════
-  // CATALOGUE
-  // ══════════════════════════════════════
-  const CatalogPage = () => {
-    const [cat,setCat] = useState("all");
-    const [q,  setQ]   = useState("");
-    const filtered = products.filter(p=>{
-      const mc=cat==="all"||p.category===cat;
-      const mq=!q||(p.title_fr+p.title_en+p.desc_fr+p.desc_en).toLowerCase().includes(q.toLowerCase());
-      return mc&&mq;
-    });
-    return (
-      <div style={{maxWidth:1140,margin:"0 auto",padding:"3rem 1rem"}} className="page-enter">
-        <h1 style={{fontWeight:800,fontSize:"2rem",color:C.text,marginBottom:"0.5rem"}}>{t.catTitle}</h1>
-        <p style={{color:C.textL,marginBottom:"2rem"}}>{filtered.length} {lang==="fr"?"produit(s)":"product(s)"}</p>
-        <div style={{display:"flex",gap:"1rem",marginBottom:"2rem",flexWrap:"wrap",alignItems:"center"}}>
-          <input value={q} onChange={e=>setQ(e.target.value)} placeholder={lang==="fr"?"Rechercher…":"Search…"} style={{...INP,maxWidth:300,flex:"1 1 180px"}}/>
-          <div style={{display:"flex",gap:"0.4rem",flexWrap:"wrap"}}>
-            {CATS.map(c=>(
-              <button key={c} onClick={()=>setCat(c)} style={{background:cat===c?C.navy:"#fff",color:cat===c?"#fff":C.textM,border:`1.5px solid ${cat===c?C.navy:C.border}`,borderRadius:20,padding:"0.45rem 1rem",fontWeight:600,cursor:"pointer",fontSize:"0.81rem",display:"flex",alignItems:"center",gap:"0.3rem"}}>
-                {c!=="all"&&CAT_ICONS[c]} {CLAB[lang][c]}
-              </button>
-            ))}
-          </div>
-        </div>
-        {filtered.length===0
-          ? <div style={{textAlign:"center",padding:"4rem",color:C.textL}}><div style={{fontSize:"3rem",marginBottom:"1rem"}}>🔍</div>{t.noProds}</div>
-          : <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(275px,1fr))",gap:"1.5rem"}}>
-              {filtered.map(p=><ProdCard key={p.id} p={p}/>)}
-            </div>
+// ═══════════════ APP PRINCIPAL ═══════════════
+function App(){
+  const [lang,setLang]=useState("fr");
+  const [page,setPage]=useState("home");
+  const [params,setParams]=useState({});
+  const [cart,setCart]=useState([]);
+  const [products,setProducts]=useState([]);
+  const [orders,setOrders]=useState([]);
+  const [adminAuth,setAdminAuth]=useState(false);
+  const [adminTab,setAdminTab]=useState("dashboard");
+  const [ready,setReady]=useState(false);
+  const [toast,setToast]=useState(null);
+  const [cfg,setCfg]=useState(loadCfg());
+  const [syncing,setSyncing]=useState(false);
+  const t=T[lang];
+  const cloudOK=()=>cfg.cloudKey&&cfg.binProds&&cfg.binOrders;
+ 
+  useEffect(()=>{
+    const load=async()=>{
+      const c=loadCfg(); setCfg(c);
+      if(c.cloudKey&&c.binProds&&c.binOrders){
+        setSyncing(true);
+        try{
+          const[pr,or]=await Promise.all([cloudRead(c.binProds,c.cloudKey),cloudRead(c.binOrders,c.cloudKey)]);
+          setProducts(pr||(()=>{const l=localStorage.getItem("ecc-prods");return l?JSON.parse(l):INIT_PRODS;})());
+          setOrders(or||(()=>{const l=localStorage.getItem("ecc-orders");return l?JSON.parse(l):[];})());
+        }catch{
+          const pr=localStorage.getItem("ecc-prods");const or=localStorage.getItem("ecc-orders");
+          setProducts(pr?JSON.parse(pr):INIT_PRODS);setOrders(or?JSON.parse(or):[]);
         }
-      </div>
-    );
+        setSyncing(false);
+      }else{
+        const pr=localStorage.getItem("ecc-prods");const or=localStorage.getItem("ecc-orders");
+        setProducts(pr?JSON.parse(pr):INIT_PRODS);setOrders(or?JSON.parse(or):[]);
+        if(!pr)localStorage.setItem("ecc-prods",JSON.stringify(INIT_PRODS));
+      }
+      setReady(true);
+    };
+    load();
+  },[]);
+ 
+  const saveProds=async p=>{setProducts(p);localStorage.setItem("ecc-prods",JSON.stringify(p));if(cloudOK())await cloudWrite(cfg.binProds,cfg.cloudKey,p);};
+  const saveOrds=async o=>{setOrders(o);localStorage.setItem("ecc-orders",JSON.stringify(o));if(cloudOK())await cloudWrite(cfg.binOrders,cfg.cloudKey,o);};
+  const saveCfg2=async s=>{setCfg(s);localStorage.setItem("ecc-cfg",JSON.stringify(s));};
+ 
+  const showToast=(msg,ok=true)=>{setToast({msg,ok});setTimeout(()=>setToast(null),3000);};
+  const nav=(pg,ps={})=>{setPage(pg);setParams(ps);window.scrollTo(0,0);};
+ 
+  const addCart=id=>{setCart(c=>[...c,id]);showToast(lang==="fr"?"Ajouté au panier ✓":"Added to cart ✓");};
+  const removeCart=idx=>setCart(c=>c.filter((_,i)=>i!==idx));
+  const cartTotal=cart.reduce((s,id)=>{const p=products.find(x=>x.id===id);return s+(p?.price||0);},0);
+  const cartCount=cart.length;
+ 
+  const placeOrder=form=>{
+    const o={id:genId(),...form,items:[...cart],amount:cartTotal,status:"pending",createdAt:new Date().toISOString(),downloadUrl:null};
+    saveOrds([o,...orders]);setCart([]);nav("success",{orderId:o.id,payMethod:form.payMethod});
   };
-
-  // ══════════════════════════════════════
-  // FICHE PRODUIT
-  // ══════════════════════════════════════
-  const ProductPage = () => {
-    const p = products.find(x=>x.id===params.id);
-    if(!p) return <div style={{padding:"4rem",textAlign:"center",color:C.textL}}>Produit introuvable.</div>;
-    return (
-      <div style={{maxWidth:1100,margin:"0 auto",padding:"2.5rem 1rem"}} className="page-enter">
-        <button onClick={()=>nav("catalog")} style={{...B.ghost,marginBottom:"1.5rem"}}>← {lang==="fr"?"Retour au catalogue":"Back to catalog"}</button>
-        <div style={{display:"grid",gridTemplateColumns:"minmax(200px,400px) 1fr",gap:"3rem",alignItems:"start"}}>
-          <div>
-            <div style={{background:`linear-gradient(135deg,${C.navy},${C.navyL})`,borderRadius:20,padding:"3.5rem",textAlign:"center",fontSize:"6rem",boxShadow:"0 8px 32px rgba(11,37,69,0.22)",position:"relative"}}>
-              {p.emoji}
-              {disc(p.originalPrice,p.price)>0&&<div style={{position:"absolute",top:14,right:14,background:"linear-gradient(135deg,#C53030,#E53E3E)",color:"#fff",fontWeight:800,fontSize:"1rem",padding:"0.4rem 0.75rem",borderRadius:12}}>-{disc(p.originalPrice,p.price)}%</div>}
-            </div>
-            <div style={{marginTop:"1.5rem",background:C.navyD,borderRadius:12,padding:"1.1rem",fontSize:"0.82rem",color:"rgba(255,255,255,0.65)",display:"flex",flexDirection:"column",gap:"0.5rem"}}>
-              {[["📁",lang==="fr"?"Hébergé sur Google Drive":"Hosted on Google Drive"],["✅",lang==="fr"?"Lien après vérification paiement":"Link after payment verification"],["💬",lang==="fr"?"Coordonnées paiement via WhatsApp":"Payment details via WhatsApp"]].map(([ic,lb])=>(
-                <span key={lb} style={{display:"flex",gap:"0.5rem",alignItems:"flex-start"}}>{ic} {lb}</span>
+ 
+  // Gestion commandes
+  const validateOrder=id=>{const updated=orders.map(o=>{if(o.id!==id)return o;const prod=products.find(p=>o.items?.includes(p.id));return{...o,status:"validated",downloadUrl:prod?.fileUrl||"#",validatedAt:new Date().toISOString()};});saveOrds(updated);showToast(lang==="fr"?"Commande validée ✓":"Order validated ✓");};
+  const rejectOrder=id=>{saveOrds(orders.map(o=>o.id===id?{...o,status:"rejected"}:o));showToast(lang==="fr"?"Commande rejetée":"Rejected",false);};
+  const cancelValidation=id=>{saveOrds(orders.map(o=>o.id===id?{...o,status:"pending",downloadUrl:null}:o));showToast(lang==="fr"?"Validation annulée":"Validation cancelled",false);};
+  const reactivateOrder=id=>{saveOrds(orders.map(o=>o.id===id?{...o,status:"pending"}:o));showToast(lang==="fr"?"Réactivée":"Reactivated");};
+  const deleteOrder=id=>{if(!window.confirm(t.confirmDelOrder))return;saveOrds(orders.filter(o=>o.id!==id));showToast(lang==="fr"?"Commande supprimée":"Deleted",false);};
+ 
+  const syncNow=async()=>{
+    if(!cloudOK()){showToast(lang==="fr"?"Configurez d'abord le cloud":"Configure cloud first",false);return;}
+    setSyncing(true);
+    const[pr,or]=await Promise.all([cloudRead(cfg.binProds,cfg.cloudKey),cloudRead(cfg.binOrders,cfg.cloudKey)]);
+    if(pr){setProducts(pr);localStorage.setItem("ecc-prods",JSON.stringify(pr));}
+    if(or){setOrders(or);localStorage.setItem("ecc-orders",JSON.stringify(or));}
+    setSyncing(false);showToast(pr||or?t.syncOK:t.syncFail,!!(pr||or));
+  };
+ 
+  if(!ready)return(
+    <div style={{display:"flex",alignItems:"center",justifyContent:"center",height:"100vh",background:C.navyD,flexDirection:"column",gap:"1rem"}}>
+      <div style={{animation:"spin 1s linear infinite",fontSize:"2.5rem"}}>⚡</div>
+      <div style={{color:C.gold,fontWeight:700,fontFamily:"sans-serif"}}>{syncing?"Synchronisation cloud…":"Chargement…"}</div>
+    </div>
+  );
+ 
+  // Composants de base
+  const PriceTag=({p,big})=>{const pct=disc(p.originalPrice,p.price);return(<div style={{display:"flex",alignItems:"center",gap:"0.5rem",flexWrap:"wrap"}}>{p.originalPrice>p.price&&<span style={{textDecoration:"line-through",color:C.textL,fontSize:big?"1rem":"0.82rem"}}>{fmtP(p.originalPrice)}</span>}<span style={{color:C.gold,fontWeight:800,fontSize:big?"1.9rem":"1.08rem"}}>{fmtP(p.price)}</span>{pct>0&&<span style={{background:"linear-gradient(135deg,#C53030,#E53E3E)",color:"#fff",fontSize:"0.68rem",fontWeight:700,padding:"0.18rem 0.5rem",borderRadius:20}}>-{pct}%</span>}</div>);};
+  const Logo=({size=44})=>cfg.logoUrl?<img src={cfg.logoUrl} alt="Logo" style={{width:size,height:size,objectFit:"contain",borderRadius:10}}/>:<LogoSVG size={size}/>;
+  // PRODCARD
+  const ProdCard=({p})=>{
+    const [hov,setHov]=useState(false);
+    return(<div onMouseEnter={()=>setHov(true)} onMouseLeave={()=>setHov(false)} style={{background:C.white,borderRadius:16,boxShadow:hov?"0 10px 32px rgba(11,37,69,0.16)":"0 2px 14px rgba(11,37,69,0.09)",overflow:"hidden",display:"flex",flexDirection:"column",transform:hov?"translateY(-5px)":"none",transition:"all 0.2s"}}>
+      <div style={{background:`linear-gradient(135deg,${C.navy},${C.navyL})`,padding:"2rem",textAlign:"center",fontSize:"3rem",position:"relative",minHeight:112,display:"flex",alignItems:"center",justifyContent:"center"}}>
+        {p.emoji}
+        {p.featured&&<div style={{position:"absolute",top:10,left:10,background:`linear-gradient(135deg,${C.goldB},${C.gold})`,color:"#fff",fontSize:"0.62rem",fontWeight:700,padding:"0.2rem 0.55rem",borderRadius:20}}>★ {lang==="fr"?"PHARE":"FEATURED"}</div>}
+        {disc(p.originalPrice,p.price)>0&&<div style={{position:"absolute",top:10,right:10,background:"linear-gradient(135deg,#C53030,#E53E3E)",color:"#fff",fontSize:"0.68rem",fontWeight:800,padding:"0.2rem 0.5rem",borderRadius:20}}>-{disc(p.originalPrice,p.price)}%</div>}
+      </div>
+      <div style={{padding:"1.25rem",flex:1,display:"flex",flexDirection:"column"}}>
+        <div style={{fontSize:"0.68rem",color:C.gold,fontWeight:700,textTransform:"uppercase",letterSpacing:1.2,marginBottom:"0.4rem"}}>{CICONS[p.category]} {CLAB[lang][p.category]}</div>
+        <h3 style={{color:C.text,fontWeight:700,marginBottom:"0.5rem",fontSize:"0.95rem",lineHeight:1.35,flex:1}}>{lang==="fr"?p.title_fr:p.title_en}</h3>
+        <p style={{color:C.textL,fontSize:"0.8rem",marginBottom:"0.9rem",lineHeight:1.6}}>{(lang==="fr"?p.desc_fr:p.desc_en).slice(0,100)}…</p>
+        <PriceTag p={p}/>
+        <div style={{display:"flex",gap:"0.4rem",marginTop:"1rem"}}>
+          <button onClick={()=>nav("product",{id:p.id})} style={{...B.ghost,flex:1,fontSize:"0.77rem"}}>{t.viewDetails}</button>
+          <button onClick={()=>addCart(p.id)} style={{...B.gold,flex:1,padding:"0.55rem 0.4rem",fontSize:"0.8rem"}}>{t.addCart}</button>
+        </div>
+      </div>
+    </div>);
+  };
+ 
+  // HEADER
+  const Header=()=>(<header style={{background:C.navyD,color:"#fff",position:"sticky",top:0,zIndex:300,boxShadow:"0 2px 18px rgba(0,0,0,0.45)"}}>
+    <div style={{maxWidth:1140,margin:"0 auto",padding:"0 1rem",display:"flex",alignItems:"center",justifyContent:"space-between",height:68}}>
+      <div style={{display:"flex",alignItems:"center",gap:"0.65rem",cursor:"pointer",flexShrink:0}} onClick={()=>nav("home")}>
+        <Logo size={44}/>
+        <div><div style={{fontWeight:800,fontSize:"0.95rem",lineHeight:1.15}}>Experts Cas</div><div style={{fontWeight:800,fontSize:"0.95rem",color:C.goldB,lineHeight:1.15}}>Consulting</div><div style={{fontSize:"0.57rem",color:"rgba(255,255,255,0.42)",letterSpacing:"0.7px"}}>{t.slogan}</div></div>
+      </div>
+      <div style={{display:"flex",alignItems:"center",gap:"0.1rem",flexWrap:"wrap"}}>
+        {[["home",t.home,"🏠"],["catalog",t.catalog,"📦"],["track",t.trackOrder,"🔍"],["contact",t.contact,"📞"]].map(([pg,lbl,ic])=>(
+          <button key={pg} onClick={()=>nav(pg)} style={{background:page===pg?"rgba(200,145,26,0.18)":"transparent",color:page===pg?C.goldB:"rgba(255,255,255,0.82)",border:"none",borderRadius:7,padding:"0.5rem 0.72rem",cursor:"pointer",fontWeight:page===pg?700:500,fontSize:"0.8rem",display:"flex",alignItems:"center",gap:"0.3rem"}}><span style={{fontSize:"0.7rem"}}>{ic}</span>{lbl}</button>
+        ))}
+        <a href={cfg.facebook} target="_blank" rel="noreferrer" style={{background:"rgba(24,119,242,0.15)",color:"#4d9bff",borderRadius:7,padding:"0.46rem 0.65rem",textDecoration:"none",fontWeight:800,fontSize:"0.88rem"}} title="Facebook">f</a>
+        <a href={cfg.youtube} target="_blank" rel="noreferrer" style={{background:"rgba(255,0,0,0.12)",color:"#ff6b6b",borderRadius:7,padding:"0.46rem 0.62rem",textDecoration:"none",fontWeight:800,fontSize:"0.88rem"}} title="YouTube">▶</a>
+        <button onClick={()=>nav("cart")} style={{background:cartCount>0?`linear-gradient(135deg,${C.goldB},${C.gold})`:"rgba(255,255,255,0.1)",color:"#fff",border:"none",borderRadius:7,padding:"0.5rem 0.85rem",cursor:"pointer",fontWeight:700,fontSize:"0.82rem",display:"flex",alignItems:"center",gap:"0.35rem",boxShadow:cartCount>0?"0 2px 8px rgba(200,145,26,0.4)":"none"}}>
+          🛒{cartCount>0&&<span style={{background:C.red,borderRadius:"50%",width:18,height:18,display:"inline-flex",alignItems:"center",justifyContent:"center",fontSize:"0.67rem",fontWeight:800}}>{cartCount}</span>}
+        </button>
+        <button onClick={()=>setLang(l=>l==="fr"?"en":"fr")} style={{background:"rgba(255,255,255,0.07)",color:"rgba(255,255,255,0.85)",border:"1px solid rgba(255,255,255,0.18)",borderRadius:7,padding:"0.42rem 0.7rem",cursor:"pointer",fontSize:"0.76rem",fontWeight:700,marginLeft:"0.2rem"}}>{lang==="fr"?"🇬🇧 EN":"🇫🇷 FR"}</button>
+        <button onClick={()=>{nav("admin");setAdminTab("dashboard");}} style={{background:"transparent",color:"rgba(255,255,255,0.28)",border:"none",borderRadius:6,padding:"0.42rem 0.52rem",cursor:"pointer",fontSize:"0.82rem"}} title="Admin">⚙</button>
+      </div>
+    </div>
+  </header>);
+ 
+  // FOOTER
+  const Footer=()=>(<footer style={{background:C.navyD,color:"rgba(255,255,255,0.7)",padding:"3rem 1rem 1.5rem"}}>
+    <div style={{maxWidth:1140,margin:"0 auto"}}>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))",gap:"2rem",marginBottom:"2.5rem"}}>
+        <div>
+          <div style={{display:"flex",alignItems:"center",gap:"0.55rem",marginBottom:"0.9rem"}}><Logo size={38}/><div><div style={{fontWeight:800,color:"#fff",fontSize:"0.93rem",lineHeight:1.2}}>Experts Cas</div><div style={{fontWeight:800,color:C.goldB,fontSize:"0.93rem",lineHeight:1.2}}>Consulting</div></div></div>
+          <p style={{fontSize:"0.82rem",lineHeight:1.6,marginBottom:"0.5rem"}}>{t.slogan}</p>
+          <p style={{fontSize:"0.8rem",color:"rgba(255,255,255,0.45)"}}>📍 {cfg.location}</p>
+        </div>
+        <div>
+          <div style={{fontWeight:700,color:C.gold,marginBottom:"0.8rem",fontSize:"0.85rem",textTransform:"uppercase",letterSpacing:0.8}}>Navigation</div>
+          {[["home",t.home],["catalog",t.catalog],["track",t.trackOrder],["contact",t.contact]].map(([pg,lbl])=>(
+            <div key={pg} onClick={()=>nav(pg)} style={{cursor:"pointer",marginBottom:"0.4rem",fontSize:"0.82rem",color:"rgba(255,255,255,0.65)",display:"flex",gap:"0.4rem",alignItems:"center"}}><span style={{color:C.gold}}>›</span>{lbl}</div>
+          ))}
+        </div>
+        <div>
+          <div style={{fontWeight:700,color:C.gold,marginBottom:"0.8rem",fontSize:"0.85rem",textTransform:"uppercase",letterSpacing:0.8}}>Contact</div>
+          <div style={{display:"flex",flexDirection:"column",gap:"0.5rem",fontSize:"0.82rem"}}>
+            <a href={waLink(cfg.waNumber,"Bonjour Experts Cas Consulting!")} target="_blank" rel="noreferrer" style={{color:"#4ade80",textDecoration:"none"}}>💬 {cfg.waDisplay}</a>
+            <a href={`mailto:${cfg.email}`} style={{color:"rgba(255,255,255,0.65)",textDecoration:"none"}}>📧 {cfg.email}</a>
+            <a href={cfg.facebook} target="_blank" rel="noreferrer" style={{color:"#4d9bff",textDecoration:"none"}}>🔵 Facebook</a>
+            <a href={cfg.youtube} target="_blank" rel="noreferrer" style={{color:"#ff6b6b",textDecoration:"none"}}>▶ YouTube</a>
+          </div>
+        </div>
+        <div>
+          <div style={{fontWeight:700,color:C.gold,marginBottom:"0.8rem",fontSize:"0.85rem",textTransform:"uppercase",letterSpacing:0.8}}>{lang==="fr"?"Paiements":"Payments"}</div>
+          {[["📱","Airtel Money"],["📱","Moov Cash"],["🏦","Virement UBA"]].map(([ic,l])=>(<div key={l} style={{display:"flex",gap:"0.5rem",marginBottom:"0.4rem",fontSize:"0.82rem"}}>{ic} {l}</div>))}
+          <div style={{marginTop:"0.6rem",fontSize:"0.76rem",color:"rgba(255,255,255,0.4)",lineHeight:1.5}}>{lang==="fr"?"Coordonnées via WhatsApp":"Details via WhatsApp"}</div>
+        </div>
+      </div>
+      <div style={{borderTop:"1px solid rgba(255,255,255,0.1)",paddingTop:"1.25rem",display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:"1rem",fontSize:"0.77rem"}}>
+        <span>{t.footer}</span>
+        <div style={{display:"flex",gap:"1rem"}}>
+          <a href={cfg.facebook} target="_blank" rel="noreferrer" style={{color:"#4d9bff",textDecoration:"none",fontWeight:700}}>Facebook</a>
+          <a href={cfg.youtube} target="_blank" rel="noreferrer" style={{color:"#ff6b6b",textDecoration:"none",fontWeight:700}}>YouTube</a>
+          <a href={waLink(cfg.waNumber,"Bonjour!")} target="_blank" rel="noreferrer" style={{color:"#4ade80",textDecoration:"none",fontWeight:700}}>WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </footer>);
+  // ═══════════ PAGES PUBLIQUES ═══════════
+  const HomePage=()=>(<div className="fade">
+    <section style={{background:`linear-gradient(135deg,${C.navyD},${C.navyL})`,color:"#fff",padding:"5rem 1rem 4.5rem",textAlign:"center",position:"relative",overflow:"hidden"}}>
+      <div style={{position:"absolute",inset:0,backgroundImage:"radial-gradient(circle at 15% 50%,rgba(200,145,26,0.13) 0%,transparent 55%),radial-gradient(circle at 85% 20%,rgba(200,145,26,0.09) 0%,transparent 45%)"}}/>
+      <div style={{maxWidth:800,margin:"0 auto",position:"relative"}}>
+        <div style={{display:"inline-flex",alignItems:"center",gap:"0.6rem",background:"rgba(200,145,26,0.13)",border:"1px solid rgba(200,145,26,0.3)",borderRadius:20,padding:"0.45rem 1.2rem",fontSize:"0.78rem",color:C.goldB,fontWeight:600,marginBottom:"1.5rem"}}>⚡ Experts Cas Consulting — {cfg.location}</div>
+        <h1 style={{fontSize:"clamp(1.8rem,4.5vw,3rem)",fontWeight:800,lineHeight:1.15,marginBottom:"1.25rem"}}>{t.heroT}</h1>
+        <p style={{fontSize:"1.05rem",color:"rgba(255,255,255,0.75)",lineHeight:1.75,marginBottom:"2.5rem",maxWidth:620,margin:"0 auto 2.5rem"}}>{t.heroS}</p>
+        <div style={{display:"flex",gap:"1rem",justifyContent:"center",flexWrap:"wrap",marginBottom:"1.5rem"}}>
+          <button onClick={()=>nav("catalog")} style={{...B.gold,fontSize:"1rem",padding:"0.9rem 2.2rem"}}>{t.cta} →</button>
+          <a href={waLink(cfg.waNumber,lang==="fr"?"Bonjour, je souhaite des informations.":"Hello, I'd like information.")} target="_blank" rel="noreferrer" style={{...B.wa,fontSize:"1rem",padding:"0.9rem 2rem"}}>💬 WhatsApp</a>
+        </div>
+        <div style={{display:"flex",gap:"1rem",justifyContent:"center"}}>
+          <a href={cfg.facebook} target="_blank" rel="noreferrer" style={{background:"rgba(24,119,242,0.15)",border:"1px solid rgba(24,119,242,0.3)",color:"#4d9bff",borderRadius:8,padding:"0.45rem 1rem",textDecoration:"none",fontSize:"0.82rem",fontWeight:600}}>🔵 Facebook</a>
+          <a href={cfg.youtube} target="_blank" rel="noreferrer" style={{background:"rgba(255,0,0,0.1)",border:"1px solid rgba(255,0,0,0.25)",color:"#ff6b6b",borderRadius:8,padding:"0.45rem 1rem",textDecoration:"none",fontSize:"0.82rem",fontWeight:600}}>▶ YouTube</a>
+        </div>
+      </div>
+    </section>
+    <section style={{background:`linear-gradient(90deg,${C.gold},${C.goldB})`,padding:"1.1rem 1rem"}}>
+      <div style={{maxWidth:1140,margin:"0 auto",display:"flex",justifyContent:"center",gap:"2.5rem",flexWrap:"wrap"}}>
+        {[["📦",lang==="fr"?"Progiciels & Formations":"Software & Training"],["📁","Google Drive"],["💳","Airtel · Moov · UBA"],["✅",lang==="fr"?"Téléchargement sécurisé":"Secure download"]].map(([ic,l])=>(<div key={l} style={{color:"#fff",display:"flex",alignItems:"center",gap:"0.4rem"}}><span>{ic}</span><span style={{fontWeight:700,fontSize:"0.87rem"}}>{l}</span></div>))}
+      </div>
+    </section>
+    <section style={{maxWidth:1140,margin:"0 auto",padding:"4rem 1rem 2.5rem"}}>
+      <div style={{textAlign:"center",marginBottom:"2.5rem"}}>
+        <div style={{fontSize:"0.7rem",color:C.gold,fontWeight:700,textTransform:"uppercase",letterSpacing:2.5,marginBottom:"0.5rem"}}>★ {t.featuredT} ★</div>
+        <h2 style={{fontSize:"2rem",fontWeight:800,color:C.text}}>{t.featuredT}</h2>
+      </div>
+      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(275px,1fr))",gap:"1.5rem"}}>{products.filter(p=>p.featured).map(p=><ProdCard key={p.id} p={p}/>)}</div>
+      <div style={{textAlign:"center",marginTop:"2.5rem"}}><button onClick={()=>nav("catalog")} style={{...B.navy,padding:"0.85rem 2.5rem",fontSize:"1rem"}}>{t.allProds} →</button></div>
+    </section>
+    <section style={{background:C.navyD,padding:"4rem 1rem"}}>
+      <div style={{maxWidth:1140,margin:"0 auto"}}>
+        <div style={{textAlign:"center",marginBottom:"2.5rem"}}>
+          <h2 style={{fontSize:"1.8rem",fontWeight:800,color:C.white}}>{t.contT}</h2>
+          <p style={{color:"rgba(255,255,255,0.6)",marginTop:"0.75rem",maxWidth:580,margin:"0.75rem auto 0"}}>{t.contS}</p>
+        </div>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(245px,1fr))",gap:"1.5rem"}}>
+          {t.sTitles.map((title,i)=>(<div key={i} style={{background:"rgba(255,255,255,0.05)",border:"1px solid rgba(255,255,255,0.1)",borderRadius:14,padding:"2rem",textAlign:"center"}}><div style={{fontSize:"2.2rem",marginBottom:"1rem"}}>{["⚙️","🌐","🎯"][i]}</div><h3 style={{color:C.goldB,fontWeight:700,marginBottom:"0.75rem",fontSize:"1rem"}}>{title}</h3><p style={{color:"rgba(255,255,255,0.6)",fontSize:"0.86rem",lineHeight:1.65}}>{t.sDescs[i]}</p></div>))}
+        </div>
+        <div style={{textAlign:"center",marginTop:"2.5rem",display:"flex",gap:"1rem",justifyContent:"center",flexWrap:"wrap"}}>
+          <a href={waLink(cfg.waNumber,lang==="fr"?"Bonjour, je souhaite un accompagnement.":"Hello, I'd like consulting.")} target="_blank" rel="noreferrer" style={{...B.wa,padding:"0.9rem 2rem"}}>💬 WhatsApp — {cfg.waDisplay}</a>
+          <a href={cfg.facebook} target="_blank" rel="noreferrer" style={{background:C.fb,color:"#fff",border:"none",borderRadius:9,padding:"0.9rem 2rem",fontWeight:700,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:"0.5rem"}}>🔵 Facebook</a>
+          <a href={cfg.youtube} target="_blank" rel="noreferrer" style={{background:"#FF0000",color:"#fff",border:"none",borderRadius:9,padding:"0.9rem 2rem",fontWeight:700,textDecoration:"none",display:"inline-flex",alignItems:"center",gap:"0.5rem"}}>▶ YouTube</a>
+        </div>
+      </div>
+    </section>
+    <div style={{background:C.goldL,padding:"1.1rem",textAlign:"center"}}><p style={{color:C.gold,fontWeight:600,fontSize:"0.87rem"}}>{t.driveNote}</p></div>
+  </div>);
+ 
+  const CatalogPage=()=>{
+    const [cat,setCat]=useState("all");const [q,setQ]=useState("");
+    const filtered=products.filter(p=>{const mc=cat==="all"||p.category===cat;const mq=!q||(p.title_fr+p.title_en+p.desc_fr+p.desc_en).toLowerCase().includes(q.toLowerCase());return mc&&mq;});
+    return(<div style={{maxWidth:1140,margin:"0 auto",padding:"3rem 1rem"}} className="fade">
+      <h1 style={{fontWeight:800,fontSize:"2rem",color:C.text,marginBottom:"0.5rem"}}>{t.catTitle}</h1>
+      <p style={{color:C.textL,marginBottom:"2rem"}}>{filtered.length} {lang==="fr"?"produit(s)":"product(s)"}</p>
+      <div style={{display:"flex",gap:"1rem",marginBottom:"2rem",flexWrap:"wrap",alignItems:"center"}}>
+        <input value={q} onChange={e=>setQ(e.target.value)} placeholder={lang==="fr"?"Rechercher…":"Search…"} style={{...INP,maxWidth:300,flex:"1 1 180px"}}/>
+        <div style={{display:"flex",gap:"0.4rem",flexWrap:"wrap"}}>
+          {CATS.map(c=>(<button key={c} onClick={()=>setCat(c)} style={{background:cat===c?C.navy:"#fff",color:cat===c?"#fff":C.textM,border:`1.5px solid ${cat===c?C.navy:C.border}`,borderRadius:20,padding:"0.45rem 1rem",fontWeight:600,cursor:"pointer",fontSize:"0.81rem",display:"flex",alignItems:"center",gap:"0.3rem"}}>{c!=="all"&&CICONS[c]} {CLAB[lang][c]}</button>))}
+        </div>
+      </div>
+      {filtered.length===0?<div style={{textAlign:"center",padding:"4rem",color:C.textL}}><div style={{fontSize:"3rem",marginBottom:"1rem"}}>🔍</div>{t.noProds}</div>:<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(275px,1fr))",gap:"1.5rem"}}>{filtered.map(p=><ProdCard key={p.id} p={p}/>)}</div>}
+    </div>);
+  };
+ 
+  const ProductPage=()=>{
+    const p=products.find(x=>x.id===params.id);
+    if(!p)return <div style={{padding:"4rem",textAlign:"center",color:C.textL}}>Produit introuvable.</div>;
+    return(<div style={{maxWidth:1100,margin:"0 auto",padding:"2.5rem 1rem"}} className="fade">
+      <button onClick={()=>nav("catalog")} style={{...B.ghost,marginBottom:"1.5rem"}}>← {lang==="fr"?"Retour au catalogue":"Back to catalog"}</button>
+      <div style={{display:"grid",gridTemplateColumns:"minmax(200px,400px) 1fr",gap:"3rem",alignItems:"start"}}>
+        <div>
+          <div style={{background:`linear-gradient(135deg,${C.navy},${C.navyL})`,borderRadius:20,padding:"3.5rem",textAlign:"center",fontSize:"6rem",boxShadow:"0 8px 32px rgba(11,37,69,0.22)",position:"relative"}}>
+            {p.emoji}
+            {disc(p.originalPrice,p.price)>0&&<div style={{position:"absolute",top:14,right:14,background:"linear-gradient(135deg,#C53030,#E53E3E)",color:"#fff",fontWeight:800,fontSize:"1rem",padding:"0.4rem 0.75rem",borderRadius:12}}>-{disc(p.originalPrice,p.price)}%</div>}
+          </div>
+          <div style={{marginTop:"1.5rem",background:C.navyD,borderRadius:12,padding:"1.1rem",fontSize:"0.82rem",color:"rgba(255,255,255,0.65)",display:"flex",flexDirection:"column",gap:"0.5rem"}}>
+            {[["📁","Google Drive"],["✅",lang==="fr"?"Lien après paiement":"Link after payment"],["💬",lang==="fr"?"Paiement via WhatsApp":"Payment via WhatsApp"]].map(([ic,lb])=>(<span key={lb} style={{display:"flex",gap:"0.5rem"}}>{ic} {lb}</span>))}
+          </div>
+        </div>
+        <div>
+          <div style={{fontSize:"0.71rem",color:C.gold,fontWeight:700,textTransform:"uppercase",letterSpacing:1.5,marginBottom:"0.75rem"}}>{CICONS[p.category]} {CLAB[lang][p.category]}</div>
+          <h1 style={{fontSize:"1.75rem",fontWeight:800,color:C.text,marginBottom:"1rem",lineHeight:1.2}}>{lang==="fr"?p.title_fr:p.title_en}</h1>
+          <p style={{color:C.textM,lineHeight:1.8,marginBottom:"1.5rem"}}>{lang==="fr"?p.desc_fr:p.desc_en}</p>
+          <div style={{background:C.goldL,border:`1.5px solid rgba(200,145,26,0.22)`,borderRadius:14,padding:"1.5rem",marginBottom:"1.75rem"}}><PriceTag p={p} big={true}/></div>
+          <div style={{display:"flex",gap:"0.8rem",flexWrap:"wrap",marginBottom:"1rem"}}>
+            <button onClick={()=>addCart(p.id)} style={{...B.gold,flex:"1 1 140px",padding:"0.9rem",justifyContent:"center",display:"flex",gap:"0.4rem"}}>🛒 {t.addCart}</button>
+            <button onClick={()=>{addCart(p.id);nav("checkout");}} style={{...B.navy,flex:"1 1 140px",padding:"0.9rem",justifyContent:"center",display:"flex",gap:"0.4rem"}}>⚡ {t.buyNow}</button>
+          </div>
+          <a href={waLink(cfg.waNumber,lang==="fr"?`Bonjour, je suis intéressé par : ${p.title_fr}`:`Hello, I'm interested in: ${p.title_en}`)} target="_blank" rel="noreferrer" style={{...B.wa,fontSize:"0.88rem"}}>💬 {lang==="fr"?"Poser une question":"Ask a question"}</a>
+        </div>
+      </div>
+    </div>);
+  };
+ 
+  const CartPage=()=>(<div style={{maxWidth:800,margin:"0 auto",padding:"3rem 1rem"}} className="fade">
+    <h1 style={{fontWeight:800,fontSize:"2rem",color:C.text,marginBottom:"2rem"}}>{t.cartT}</h1>
+    {cartCount===0?<div style={{textAlign:"center",padding:"4rem",color:C.textL}}><div style={{fontSize:"4rem",marginBottom:"1rem"}}>🛒</div><p style={{marginBottom:"1.5rem"}}>{t.empty}</p><button onClick={()=>nav("catalog")} style={B.navy}>{t.browse}</button></div>:
+    <><div style={{display:"flex",flexDirection:"column",gap:"0.75rem",marginBottom:"2rem"}}>
+      {cart.map((id,idx)=>{const p=products.find(x=>x.id===id);if(!p)return null;return(
+        <div key={idx} style={{background:C.white,borderRadius:12,padding:"1.25rem",display:"flex",alignItems:"center",gap:"1rem",boxShadow:"0 1px 8px rgba(11,37,69,0.08)"}}>
+          <div style={{background:`linear-gradient(135deg,${C.navy},${C.navyL})`,borderRadius:10,width:56,height:56,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"1.8rem",flexShrink:0}}>{p.emoji}</div>
+          <div style={{flex:1}}><div style={{fontWeight:700,color:C.text,fontSize:"0.95rem"}}>{lang==="fr"?p.title_fr:p.title_en}</div><div style={{marginTop:"0.4rem"}}><PriceTag p={p}/></div></div>
+          <button onClick={()=>removeCart(idx)} style={{background:C.redL,color:C.red,border:"none",borderRadius:7,width:34,height:34,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",flexShrink:0,fontSize:"1.1rem",fontWeight:700}}>×</button>
+        </div>);})}
+    </div>
+    <div style={{background:C.white,borderRadius:14,padding:"1.5rem",boxShadow:"0 2px 12px rgba(11,37,69,0.08)"}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"1.5rem",paddingBottom:"1rem",borderBottom:`1.5px solid ${C.border}`}}><span style={{fontWeight:700,color:C.text,fontSize:"1.1rem"}}>{t.total}</span><span style={{fontWeight:800,color:C.gold,fontSize:"1.5rem"}}>{fmtP(cartTotal)}</span></div>
+      <button onClick={()=>nav("checkout")} style={{...B.gold,width:"100%",padding:"0.95rem",fontSize:"1.05rem"}}>💳 {t.checkout} →</button>
+    </div></>}
+  </div>);
+  const CheckoutPage=()=>{
+    const [form,setForm]=useState({name:"",email:"",phone:"",payMethod:"airtel"});
+    const [err,setErr]=useState("");const [sub,setSub]=useState(false);
+    const upd=(k,v)=>setForm(f=>({...f,[k]:v}));
+    const submit=()=>{if(!form.name.trim()||!form.email.trim()||!form.phone.trim()){setErr(t.fillReq);return;}setSub(true);placeOrder(form);};
+    const methods=[["airtel","📱",t.airtel,"#E0001A"],["moov","📱",t.moov,"#00AADD"],["uba","🏦",t.uba,C.gold]];
+    return(<div style={{maxWidth:920,margin:"0 auto",padding:"3rem 1rem"}} className="fade">
+      <h1 style={{fontWeight:800,fontSize:"2rem",color:C.text,marginBottom:"2rem"}}>{t.chkT}</h1>
+      {cartCount===0?<div style={{textAlign:"center",padding:"3rem"}}><button onClick={()=>nav("catalog")} style={B.navy}>{t.browse}</button></div>:
+      <div style={{display:"grid",gridTemplateColumns:"1fr 360px",gap:"2rem",alignItems:"start"}}>
+        <div style={{display:"flex",flexDirection:"column",gap:"1.5rem"}}>
+          <div style={{background:C.white,borderRadius:14,padding:"1.75rem",boxShadow:"0 2px 10px rgba(11,37,69,0.07)"}}>
+            <h2 style={{fontWeight:700,fontSize:"1.1rem",color:C.navy,marginBottom:"1.25rem"}}>👤 {t.infoT}</h2>
+            <div style={{display:"flex",flexDirection:"column",gap:"1rem"}}>
+              {[[t.fname,"name","text"],[t.femail,"email","email"],[t.fphone,"phone","tel"]].map(([label,key,type])=>(
+                <div key={key}><label style={{display:"block",fontWeight:600,color:C.text,fontSize:"0.87rem",marginBottom:"0.4rem"}}>{label}</label><input type={type} value={form[key]} onChange={e=>upd(key,e.target.value)} style={INP}/></div>
               ))}
             </div>
           </div>
-          <div>
-            <div style={{fontSize:"0.71rem",color:C.gold,fontWeight:700,textTransform:"uppercase",letterSpacing:1.5,marginBottom:"0.75rem"}}>{CAT_ICONS[p.category]} {CLAB[lang][p.category]}</div>
-            <h1 style={{fontSize:"1.75rem",fontWeight:800,color:C.text,marginBottom:"1rem",lineHeight:1.2}}>{lang==="fr"?p.title_fr:p.title_en}</h1>
-            <p style={{color:C.textM,lineHeight:1.8,marginBottom:"1.5rem",fontSize:"0.96rem"}}>{lang==="fr"?p.desc_fr:p.desc_en}</p>
-            <div style={{background:C.goldL,border:`1.5px solid rgba(200,145,26,0.22)`,borderRadius:14,padding:"1.5rem",marginBottom:"1.75rem"}}>
-              <div style={{fontSize:"0.78rem",color:C.textL,marginBottom:"0.4rem"}}>{t.oldPrice} → {lang==="fr"?"Prix actuel":"Current price"}</div>
-              <PriceTag p={p} big={true}/>
+          <div style={{background:C.white,borderRadius:14,padding:"1.75rem",boxShadow:"0 2px 10px rgba(11,37,69,0.07)"}}>
+            <h2 style={{fontWeight:700,fontSize:"1.1rem",color:C.navy,marginBottom:"1.25rem"}}>💳 {t.payT}</h2>
+            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:"0.75rem",marginBottom:"1.5rem"}}>
+              {methods.map(([id,ic,lbl,col])=>(<div key={id} onClick={()=>upd("payMethod",id)} style={{border:`2px solid ${form.payMethod===id?col:C.border}`,borderRadius:10,padding:"1rem 0.75rem",cursor:"pointer",background:form.payMethod===id?col+"18":"#fff",textAlign:"center",transition:"all 0.15s"}}><div style={{fontSize:"1.4rem",marginBottom:"0.3rem"}}>{ic}</div><div style={{fontWeight:form.payMethod===id?700:500,color:form.payMethod===id?col:C.textM,fontSize:"0.78rem"}}>{lbl}</div></div>))}
             </div>
-            <div style={{display:"flex",gap:"0.8rem",flexWrap:"wrap"}}>
-              <button onClick={()=>addCart(p.id)} style={{...B.gold,flex:"1 1 140px",padding:"0.9rem",justifyContent:"center",display:"flex",gap:"0.4rem"}}>🛒 {t.addCart}</button>
-              <button onClick={()=>{addCart(p.id);nav("checkout");}} style={{...B.navy,flex:"1 1 140px",padding:"0.9rem",justifyContent:"center",display:"flex",gap:"0.4rem"}}>⚡ {t.buyNow}</button>
-            </div>
-            <div style={{marginTop:"1rem"}}>
-              <a href={waLink(lang==="fr"?`Bonjour, je suis intéressé par : ${p.title_fr}`:`Hello, I'm interested in: ${p.title_en}`)} target="_blank" rel="noreferrer" style={{...B.wa,fontSize:"0.88rem"}}>💬 {lang==="fr"?"Poser une question":"Ask a question"}</a>
+            <div style={{background:"linear-gradient(135deg,#1a472a,#2d6a4f)",borderRadius:12,padding:"1.5rem",color:"#fff"}}>
+              <div style={{fontWeight:700,fontSize:"0.95rem",marginBottom:"0.75rem"}}>💬 {lang==="fr"?"Comment procéder ?":"How to proceed?"}</div>
+              <p style={{fontSize:"0.86rem",color:"rgba(255,255,255,0.88)",lineHeight:1.7,marginBottom:"1.25rem"}}>{t.payNote}</p>
+              {[t.step1,t.step2,t.step3,t.step4].map((s,i)=>(<div key={i} style={{fontSize:"0.82rem",color:"rgba(255,255,255,0.8)",display:"flex",alignItems:"center",gap:"0.5rem",marginBottom:"0.4rem"}}><span style={{background:"rgba(200,145,26,0.4)",borderRadius:"50%",width:20,height:20,display:"inline-flex",alignItems:"center",justifyContent:"center",fontSize:"0.7rem",fontWeight:700,flexShrink:0}}>{i+1}</span>{s}</div>))}
             </div>
           </div>
+          {err&&<div style={{background:C.redL,color:C.red,padding:"0.85rem 1rem",borderRadius:9,fontSize:"0.88rem"}}>{err}</div>}
+          <button onClick={submit} disabled={sub} style={{...B.gold,padding:"1rem",fontSize:"1.05rem",opacity:sub?0.7:1}}>{sub?(lang==="fr"?"Enregistrement…":"Saving…"):t.placeOrder}</button>
         </div>
-      </div>
-    );
-  };
-
-  // ══════════════════════════════════════
-  // PANIER
-  // ══════════════════════════════════════
-  const CartPage = () => (
-    <div style={{maxWidth:800,margin:"0 auto",padding:"3rem 1rem"}} className="page-enter">
-      <h1 style={{fontWeight:800,fontSize:"2rem",color:C.text,marginBottom:"2rem"}}>{t.cartT}</h1>
-      {cartCount===0
-        ? <div style={{textAlign:"center",padding:"4rem",color:C.textL}}>
-            <div style={{fontSize:"4rem",marginBottom:"1rem"}}>🛒</div>
-            <p style={{marginBottom:"1.5rem"}}>{t.empty}</p>
-            <button onClick={()=>nav("catalog")} style={B.navy}>{t.browse}</button>
+        <div style={{background:C.white,borderRadius:14,padding:"1.5rem",boxShadow:"0 2px 10px rgba(11,37,69,0.07)",position:"sticky",top:80}}>
+          <h2 style={{fontWeight:700,fontSize:"1.05rem",color:C.navy,marginBottom:"1.25rem"}}>📋 {t.sumT}</h2>
+          <div style={{display:"flex",flexDirection:"column",gap:"0.8rem",marginBottom:"1.25rem"}}>
+            {cart.map((id,idx)=>{const p=products.find(x=>x.id===id);if(!p)return null;return(<div key={idx} style={{display:"flex",gap:"0.75rem",alignItems:"flex-start"}}><span style={{fontSize:"1.5rem",flexShrink:0}}>{p.emoji}</span><div style={{flex:1}}><div style={{fontSize:"0.83rem",fontWeight:600,color:C.text,lineHeight:1.35}}>{lang==="fr"?p.title_fr:p.title_en}</div><PriceTag p={p}/></div></div>);})}
           </div>
-        : <>
-          <div style={{display:"flex",flexDirection:"column",gap:"0.75rem",marginBottom:"2rem"}}>
-            {cart.map((id,idx)=>{ const p=products.find(x=>x.id===id); if(!p)return null; return(
-              <div key={idx} style={{background:C.white,borderRadius:12,padding:"1.25rem",display:"flex",alignItems:"center",gap:"1rem",boxShadow:"0 1px 8px rgba(11,37,69,0.08)"}}>
-                <div style={{background:`linear-gradient(135deg,${C.navy},${C.navyL})`,borderRadius:10,width:56,height:56,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"1.8rem",flexShrink:0}}>{p.emoji}</div>
-                <div style={{flex:1}}>
-                  <div style={{fontWeight:700,color:C.text,fontSize:"0.95rem"}}>{lang==="fr"?p.title_fr:p.title_en}</div>
-                  <div style={{fontSize:"0.78rem",color:C.textL,marginTop:"0.18rem"}}>{CLAB[lang][p.category]}</div>
-                  <div style={{marginTop:"0.4rem"}}><PriceTag p={p}/></div>
-                </div>
-                <button onClick={()=>removeCart(idx)} style={{background:C.redL,color:C.red,border:"none",borderRadius:7,width:34,height:34,display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",flexShrink:0,fontSize:"1.1rem",fontWeight:700}}>×</button>
-              </div>
-            );})}
-          </div>
-          <div style={{background:C.white,borderRadius:14,padding:"1.5rem",boxShadow:"0 2px 12px rgba(11,37,69,0.08)"}}>
-            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"1.5rem",paddingBottom:"1rem",borderBottom:`1.5px solid ${C.border}`}}>
-              <span style={{fontWeight:700,color:C.text,fontSize:"1.1rem"}}>{t.total}</span>
-              <span style={{fontWeight:800,color:C.gold,fontSize:"1.5rem"}}>{fmtP(cartTotal)}</span>
-            </div>
-            <button onClick={()=>nav("checkout")} style={{...B.gold,width:"100%",padding:"0.95rem",fontSize:"1.05rem"}}>💳 {t.checkout} →</button>
-          </div>
-        </>}
-    </div>
-  );
-
-  // ══════════════════════════════════════
-  // COMMANDE (CHECKOUT)
-  // ══════════════════════════════════════
-  const CheckoutPage = () => {
-    const [form,setForm] = useState({name:"",email:"",phone:"",payMethod:"airtel"});
-    const [err, setErr]  = useState("");
-    const [sub, setSub]  = useState(false);
-    const upd = (k,v) => setForm(f=>({...f,[k]:v}));
-    const submit = () => {
-      if(!form.name.trim()||!form.email.trim()||!form.phone.trim()){setErr(t.fillReq);return;}
-      setSub(true); setErr("");
-      placeOrder(form);
-    };
-    const methods=[["airtel","📱",t.airtel,"#E0001A"],["moov","📱",t.moov,"#00AADD"],["uba","🏦",t.uba,C.gold]];
-    return(
-      <div style={{maxWidth:920,margin:"0 auto",padding:"3rem 1rem"}} className="page-enter">
-        <h1 style={{fontWeight:800,fontSize:"2rem",color:C.text,marginBottom:"2rem"}}>{t.chkT}</h1>
-        {cartCount===0
-          ?<div style={{textAlign:"center",padding:"3rem",color:C.textL}}><p>Panier vide.</p><button onClick={()=>nav("catalog")} style={B.navy}>{t.browse}</button></div>
-          :<div style={{display:"grid",gridTemplateColumns:"1fr 360px",gap:"2rem",alignItems:"start"}}>
-            <div style={{display:"flex",flexDirection:"column",gap:"1.5rem"}}>
-              <div style={{background:C.white,borderRadius:14,padding:"1.75rem",boxShadow:"0 2px 10px rgba(11,37,69,0.07)"}}>
-                <h2 style={{fontWeight:700,fontSize:"1.1rem",color:C.navy,marginBottom:"1.25rem"}}>👤 {t.infoT}</h2>
-                <div style={{display:"flex",flexDirection:"column",gap:"1rem"}}>
-                  {[[t.fname,"name","text"],[t.femail,"email","email"],[t.fphone,"phone","tel"]].map(([label,key,type])=>(
-                    <div key={key}><label style={{display:"block",fontWeight:600,color:C.text,fontSize:"0.87rem",marginBottom:"0.4rem"}}>{label}</label><input type={type} value={form[key]} onChange={e=>upd(key,e.target.value)} style={INP}/></div>
-                  ))}
-                </div>
-              </div>
-              <div style={{background:C.white,borderRadius:14,padding:"1.75rem",boxShadow:"0 2px 10px rgba(11,37,69,0.07)"}}>
-                <h2 style={{fontWeight:700,fontSize:"1.1rem",color:C.navy,marginBottom:"1.25rem"}}>💳 {t.payT}</h2>
-                <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:"0.75rem",marginBottom:"1.5rem"}}>
-                  {methods.map(([id,ic,lbl,col])=>(
-                    <div key={id} onClick={()=>upd("payMethod",id)} style={{border:`2px solid ${form.payMethod===id?col:C.border}`,borderRadius:10,padding:"1rem 0.75rem",cursor:"pointer",background:form.payMethod===id?col+"18":"#fff",textAlign:"center",transition:"all 0.15s"}}>
-                      <div style={{fontSize:"1.4rem",marginBottom:"0.3rem"}}>{ic}</div>
-                      <div style={{fontWeight:form.payMethod===id?700:500,color:form.payMethod===id?col:C.textM,fontSize:"0.78rem"}}>{lbl}</div>
-                    </div>
-                  ))}
-                </div>
-                <div style={{background:"linear-gradient(135deg,#1a472a,#2d6a4f)",borderRadius:12,padding:"1.5rem",color:"#fff"}}>
-                  <div style={{fontWeight:700,fontSize:"0.95rem",marginBottom:"0.75rem"}}>💬 {lang==="fr"?"Comment procéder ?":"How to proceed?"}</div>
-                  <p style={{fontSize:"0.86rem",color:"rgba(255,255,255,0.88)",lineHeight:1.7,marginBottom:"1.25rem"}}>{t.payNote}</p>
-                  <div style={{display:"flex",flexDirection:"column",gap:"0.5rem"}}>
-                    {[t.step1,t.step2,t.step3,t.step4].map((s,i)=>(
-                      <div key={i} style={{fontSize:"0.82rem",color:"rgba(255,255,255,0.8)",display:"flex",alignItems:"center",gap:"0.5rem"}}>
-                        <span style={{background:"rgba(200,145,26,0.4)",borderRadius:"50%",width:20,height:20,display:"inline-flex",alignItems:"center",justifyContent:"center",fontSize:"0.7rem",fontWeight:700,flexShrink:0}}>{i+1}</span>{s}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-              {err&&<div style={{background:C.redL,color:C.red,padding:"0.85rem 1rem",borderRadius:9,fontSize:"0.88rem"}}>{err}</div>}
-              <button onClick={submit} disabled={sub} style={{...B.gold,padding:"1rem",fontSize:"1.05rem",opacity:sub?0.7:1}}>{sub?(lang==="fr"?"Enregistrement…":"Saving…"):t.placeOrder}</button>
-            </div>
-            {/* Récap */}
-            <div style={{background:C.white,borderRadius:14,padding:"1.5rem",boxShadow:"0 2px 10px rgba(11,37,69,0.07)",position:"sticky",top:80}}>
-              <h2 style={{fontWeight:700,fontSize:"1.05rem",color:C.navy,marginBottom:"1.25rem"}}>📋 {t.sumT}</h2>
-              <div style={{display:"flex",flexDirection:"column",gap:"0.8rem",marginBottom:"1.25rem"}}>
-                {cart.map((id,idx)=>{ const p=products.find(x=>x.id===id); if(!p)return null; return(
-                  <div key={idx} style={{display:"flex",gap:"0.75rem",alignItems:"flex-start"}}>
-                    <span style={{fontSize:"1.5rem",flexShrink:0}}>{p.emoji}</span>
-                    <div style={{flex:1}}><div style={{fontSize:"0.83rem",fontWeight:600,color:C.text,lineHeight:1.35}}>{lang==="fr"?p.title_fr:p.title_en}</div><PriceTag p={p}/></div>
-                  </div>
-                );})}
-              </div>
-              <div style={{borderTop:`1.5px solid ${C.border}`,paddingTop:"1rem",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
-                <span style={{fontWeight:700,color:C.text}}>{t.total}</span>
-                <span style={{fontWeight:800,color:C.gold,fontSize:"1.3rem"}}>{fmtP(cartTotal)}</span>
-              </div>
-            </div>
-          </div>
-        }
-      </div>
-    );
-  };
-
-  // ══════════════════════════════════════
-  // SUCCÈS
-  // ══════════════════════════════════════
-  const SuccessPage = () => {
-    const waMsg = lang==="fr"
-      ?`${t.waMsgPre}. Numéro : ${params.orderId}. Mode : ${(params.payMethod||"").toUpperCase()}. Merci de m'envoyer les coordonnées de paiement.`
-      :`${t.waMsgPre}. Order: ${params.orderId}. Payment: ${(params.payMethod||"").toUpperCase()}. Please send me the payment details.`;
-    return(
-      <div style={{maxWidth:580,margin:"4rem auto",padding:"0 1rem",textAlign:"center"}} className="page-enter">
-        <div style={{background:C.white,borderRadius:20,padding:"3rem",boxShadow:"0 4px 24px rgba(11,37,69,0.1)"}}>
-          <div style={{fontSize:"5rem",marginBottom:"1rem"}}>✅</div>
-          <h1 style={{fontWeight:800,fontSize:"1.8rem",color:C.green,marginBottom:"1rem"}}>{t.successT}</h1>
-          <p style={{color:C.textM,lineHeight:1.7,marginBottom:"1.5rem",fontSize:"0.95rem"}}>{t.successM}</p>
-          {params.orderId&&<div style={{background:C.navyD,color:C.goldB,borderRadius:12,padding:"1.1rem 1.5rem",marginBottom:"1.75rem",fontFamily:"monospace",fontSize:"1.2rem",fontWeight:800,letterSpacing:1.5}}>{t.orderNum}<br/>{params.orderId}</div>}
-          <div style={{background:C.bg,borderRadius:12,padding:"1.25rem",marginBottom:"1.75rem",textAlign:"left"}}>
-            {[t.step1,t.step2,t.step3,t.step4].map((s,i)=>(
-              <div key={i} style={{display:"flex",alignItems:"center",gap:"0.75rem",padding:"0.5rem 0",borderBottom:i<3?`1px solid ${C.border}`:"none",fontSize:"0.87rem",color:C.textM}}>
-                <span style={{width:26,height:26,background:C.navy,color:"#fff",borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700,fontSize:"0.72rem",flexShrink:0}}>{i+1}</span>{s}
-              </div>
-            ))}
-          </div>
-          <div style={{display:"flex",flexDirection:"column",gap:"0.75rem"}}>
-            <a href={waLink(waMsg)} target="_blank" rel="noreferrer" style={{...B.wa,justifyContent:"center",padding:"0.95rem",fontSize:"1rem",textDecoration:"none"}}>💬 {t.waBtn} ({WA_DISPLAY})</a>
-            <div style={{display:"flex",gap:"0.75rem"}}>
-              <button onClick={()=>nav("track",{prefill:params.orderId})} style={{...B.outline,flex:1}}>{t.trackBtn}</button>
-              <button onClick={()=>nav("home")} style={{...B.ghost,flex:1}}>{t.backHome}</button>
-            </div>
-          </div>
+          <div style={{borderTop:`1.5px solid ${C.border}`,paddingTop:"1rem",display:"flex",justifyContent:"space-between",alignItems:"center"}}><span style={{fontWeight:700,color:C.text}}>{t.total}</span><span style={{fontWeight:800,color:C.gold,fontSize:"1.3rem"}}>{fmtP(cartTotal)}</span></div>
         </div>
-      </div>
-    );
+      </div>}
+    </div>);
   };
-
-  // ══════════════════════════════════════
-  // SUIVI
-  // ══════════════════════════════════════
-  const TrackPage = () => {
-    const [q,setQ] = useState(params.prefill||"");
-    const [res,setRes] = useState(null);
-    const [searched,setSearched] = useState(!!params.prefill);
-    useEffect(()=>{ if(params.prefill){ const o=orders.find(x=>x.id.toLowerCase()===params.prefill.toLowerCase()); setRes(o||null); } },[]);
-    const doSearch = () => { const o=orders.find(x=>x.id.toLowerCase()===q.trim().toLowerCase()); setRes(o||null); setSearched(true); };
-    const SI = {pending:{label:t.sPending,bg:"#FFF8E1",col:"#B45309",border:"#F59E0B"},validated:{label:t.sValidated,bg:C.greenL,col:C.green,border:C.green},rejected:{label:t.sRejected,bg:C.redL,col:C.red,border:C.red}};
-    return(
-      <div style={{maxWidth:640,margin:"4rem auto",padding:"0 1rem"}} className="page-enter">
-        <h1 style={{fontWeight:800,fontSize:"2rem",color:C.text,marginBottom:"2rem",textAlign:"center"}}>{t.trackT}</h1>
-        <div style={{background:C.white,borderRadius:14,padding:"2rem",boxShadow:"0 2px 14px rgba(11,37,69,0.09)"}}>
-          <label style={{display:"block",fontWeight:600,color:C.text,marginBottom:"0.6rem"}}>{t.trackL}</label>
+ 
+  const SuccessPage=()=>{
+    const waMsg=lang==="fr"?`Bonjour ECC, commande ${params.orderId}. Paiement: ${(params.payMethod||"").toUpperCase()}. Merci d'envoyer les coordonnées.`:`Hello ECC, order ${params.orderId}. Payment: ${(params.payMethod||"").toUpperCase()}. Please send payment details.`;
+    return(<div style={{maxWidth:580,margin:"4rem auto",padding:"0 1rem",textAlign:"center"}} className="fade">
+      <div style={{background:C.white,borderRadius:20,padding:"3rem",boxShadow:"0 4px 24px rgba(11,37,69,0.1)"}}>
+        <div style={{fontSize:"5rem",marginBottom:"1rem"}}>✅</div>
+        <h1 style={{fontWeight:800,fontSize:"1.8rem",color:C.green,marginBottom:"1rem"}}>{t.successT}</h1>
+        <p style={{color:C.textM,lineHeight:1.7,marginBottom:"1.5rem"}}>{t.successM}</p>
+        {params.orderId&&<div style={{background:C.navyD,color:C.goldB,borderRadius:12,padding:"1.1rem 1.5rem",marginBottom:"1.75rem",fontFamily:"monospace",fontSize:"1.2rem",fontWeight:800,letterSpacing:1.5}}>{t.orderNum}<br/>{params.orderId}</div>}
+        <div style={{background:C.bg,borderRadius:12,padding:"1.25rem",marginBottom:"1.75rem",textAlign:"left"}}>
+          {[t.step1,t.step2,t.step3,t.step4].map((s,i)=>(<div key={i} style={{display:"flex",alignItems:"center",gap:"0.75rem",padding:"0.5rem 0",borderBottom:i<3?`1px solid ${C.border}`:"none",fontSize:"0.87rem",color:C.textM}}><span style={{width:26,height:26,background:C.navy,color:"#fff",borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700,fontSize:"0.72rem",flexShrink:0}}>{i+1}</span>{s}</div>))}
+        </div>
+        <div style={{display:"flex",flexDirection:"column",gap:"0.75rem"}}>
+          <a href={waLink(cfg.waNumber,waMsg)} target="_blank" rel="noreferrer" style={{...B.wa,justifyContent:"center",padding:"0.95rem",fontSize:"1rem",textDecoration:"none"}}>💬 WhatsApp ({cfg.waDisplay})</a>
           <div style={{display:"flex",gap:"0.75rem"}}>
-            <input value={q} onChange={e=>setQ(e.target.value)} onKeyDown={e=>e.key==="Enter"&&doSearch()} placeholder={t.trackPh} style={{...INP,flex:1}}/>
-            <button onClick={doSearch} style={B.navy}>🔍 {t.search}</button>
+            <button onClick={()=>nav("track",{prefill:params.orderId})} style={{...B.outline,flex:1}}>{t.trackBtn}</button>
+            <button onClick={()=>nav("home")} style={{...B.ghost,flex:1}}>{t.backHome}</button>
           </div>
-          {searched&&(res
-            ?<div style={{marginTop:"1.5rem"}}>
-               {(()=>{ const s=SI[res.status]||SI.pending; return<div style={{background:s.bg,border:`1.5px solid ${s.border}`,borderRadius:12,padding:"1.1rem",marginBottom:"1.25rem"}}><div style={{fontWeight:700,color:s.col}}>{s.label}</div></div>; })()}
-               <div style={{background:C.bg,borderRadius:10,padding:"1rem",fontSize:"0.87rem",display:"flex",flexDirection:"column",gap:"0.5rem"}}>
-                 {[[lang==="fr"?"N° commande":"Order #",res.id],[lang==="fr"?"Client":"Customer",res.name],["Email",res.email],[lang==="fr"?"Montant":"Amount",fmtP(res.amount)],[lang==="fr"?"Paiement":"Payment",(res.payMethod||"").toUpperCase()],[lang==="fr"?"Date":"Date",fmtD(res.createdAt)]].map(([k,v])=>(
-                   <div key={k} style={{display:"flex",justifyContent:"space-between",gap:"0.5rem",flexWrap:"wrap"}}>
-                     <span style={{color:C.textL}}>{k}</span>
-                     <span style={{fontWeight:600,color:C.text,fontFamily:k.includes("#")||k.includes("N°")?"monospace":"inherit"}}>{v}</span>
-                   </div>
-                 ))}
-               </div>
-               {res.status==="validated"&&res.downloadUrl&&(
-                 <div style={{marginTop:"1.25rem",background:C.greenL,border:`1.5px solid ${C.green}`,borderRadius:12,padding:"1.25rem"}}>
-                   <div style={{fontWeight:700,color:C.green,marginBottom:"0.75rem"}}>📥 {t.dlNote}</div>
-                   <a href={res.downloadUrl} target="_blank" rel="noreferrer" style={{...B.gold,textDecoration:"none",display:"inline-flex",gap:"0.4rem"}}>{t.dlBtn}</a>
-                 </div>
-               )}
-               {res.status==="rejected"&&(
-                 <div style={{marginTop:"1rem"}}>
-                   <a href={waLink(lang==="fr"?`Bonjour, ma commande ${res.id} a été rejetée.`:`Hello, my order ${res.id} was rejected.`)} target="_blank" rel="noreferrer" style={{...B.wa,textDecoration:"none"}}>💬 WhatsApp</a>
-                 </div>
-               )}
-             </div>
-            :<div style={{marginTop:"1.5rem",background:C.redL,border:`1px solid ${C.red}`,borderRadius:10,padding:"1rem",color:C.red,textAlign:"center"}}>{t.notFound}</div>
-          )}
-        </div>
-        <div style={{textAlign:"center",marginTop:"1.5rem",display:"flex",gap:"1rem",justifyContent:"center",flexWrap:"wrap"}}>
-          <a href={waLink("Bonjour, j'ai besoin d'aide pour ma commande.")} target="_blank" rel="noreferrer" style={{...B.wa,fontSize:"0.88rem",textDecoration:"none"}}>💬 WhatsApp</a>
-          <a href={FACEBOOK} target="_blank" rel="noreferrer" style={{background:C.fb,color:"#fff",border:"none",borderRadius:9,padding:"0.6rem 1.2rem",fontWeight:700,textDecoration:"none",fontSize:"0.88rem"}}>🔵 Facebook</a>
         </div>
       </div>
-    );
+    </div>);
   };
-
-  // ══════════════════════════════════════
-  // CONTACT
-  // ══════════════════════════════════════
-  const ContactPage = () => (
-    <div style={{maxWidth:960,margin:"0 auto",padding:"4rem 1rem"}} className="page-enter">
-      <div style={{textAlign:"center",marginBottom:"3rem"}}>
-        <h1 style={{fontWeight:800,fontSize:"2rem",color:C.text,marginBottom:"0.75rem"}}>{t.contT}</h1>
-        <p style={{color:C.textL,maxWidth:560,margin:"0 auto",lineHeight:1.7}}>{t.contS}</p>
-      </div>
-      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:"1.5rem"}}>
-        {[
-          {ic:"💬",title:"WhatsApp",val:WA_DISPLAY,href:waLink("Bonjour Experts Cas Consulting!"),btn:lang==="fr"?"Envoyer un message":"Send message",col:"#25D366"},
-          {ic:"🔵",title:"Facebook",val:"Experts Cas Consulting",href:FACEBOOK,btn:lang==="fr"?"Visiter la page":"Visit page",col:C.fb},
-          {ic:"▶",title:"YouTube",val:"@Experts-CasConsulting",href:YOUTUBE,btn:lang==="fr"?"Voir nos vidéos":"Watch videos",col:"#FF0000"},
-          {ic:"📧",title:"Email",val:EMAIL,href:`mailto:${EMAIL}`,btn:lang==="fr"?"Envoyer un email":"Send email",col:C.navy},
-          {ic:"📍",title:lang==="fr"?"Adresse":"Address",val:LOCATION,href:null,btn:null,col:C.gold},
-        ].map(({ic,title,val,href,btn,col})=>(
-          <div key={title} style={{background:C.white,borderRadius:14,padding:"2rem",textAlign:"center",boxShadow:"0 2px 12px rgba(11,37,69,0.08)",borderTop:`3px solid ${col}`}}>
-            <div style={{fontSize:"2.5rem",marginBottom:"0.75rem"}}>{ic}</div>
-            <div style={{fontWeight:700,color:C.navy,marginBottom:"0.4rem",fontSize:"1rem"}}>{title}</div>
-            <div style={{color:C.textL,fontSize:"0.83rem",marginBottom:href?"1rem":"0",wordBreak:"break-all",lineHeight:1.4}}>{val}</div>
-            {href&&<a href={href} target="_blank" rel="noreferrer" style={{background:col,color:"#fff",border:"none",borderRadius:8,padding:"0.6rem 1.2rem",fontWeight:700,textDecoration:"none",display:"inline-block",fontSize:"0.84rem"}}>{btn}</a>}
+ 
+  const TrackPage=()=>{
+    const [q,setQ]=useState(params.prefill||"");const [res,setRes]=useState(null);const [searched,setSearched]=useState(!!params.prefill);
+    useEffect(()=>{if(params.prefill){const o=orders.find(x=>x.id.toLowerCase()===params.prefill.toLowerCase());setRes(o||null);}},[]);
+    const doSearch=()=>{const o=orders.find(x=>x.id.toLowerCase()===q.trim().toLowerCase());setRes(o||null);setSearched(true);};
+    const SI={pending:{label:t.sPending,bg:"#FFF8E1",col:"#B45309",border:"#F59E0B"},validated:{label:t.sValidated,bg:C.greenL,col:C.green,border:C.green},rejected:{label:t.sRejected,bg:C.redL,col:C.red,border:C.red}};
+    return(<div style={{maxWidth:640,margin:"4rem auto",padding:"0 1rem"}} className="fade">
+      <h1 style={{fontWeight:800,fontSize:"2rem",color:C.text,marginBottom:"2rem",textAlign:"center"}}>{t.trackT}</h1>
+      <div style={{background:C.white,borderRadius:14,padding:"2rem",boxShadow:"0 2px 14px rgba(11,37,69,0.09)"}}>
+        <label style={{display:"block",fontWeight:600,color:C.text,marginBottom:"0.6rem"}}>{t.trackL}</label>
+        <div style={{display:"flex",gap:"0.75rem"}}><input value={q} onChange={e=>setQ(e.target.value)} onKeyDown={e=>e.key==="Enter"&&doSearch()} placeholder={t.trackPh} style={{...INP,flex:1}}/><button onClick={doSearch} style={B.navy}>🔍 {t.search}</button></div>
+        {searched&&(res?<div style={{marginTop:"1.5rem"}}>
+          {(()=>{const s=SI[res.status]||SI.pending;return<div style={{background:s.bg,border:`1.5px solid ${s.border}`,borderRadius:12,padding:"1.1rem",marginBottom:"1.25rem"}}><div style={{fontWeight:700,color:s.col}}>{s.label}</div></div>;})()}
+          <div style={{background:C.bg,borderRadius:10,padding:"1rem",fontSize:"0.87rem",display:"flex",flexDirection:"column",gap:"0.5rem"}}>
+            {[[lang==="fr"?"N° commande":"Order #",res.id],[lang==="fr"?"Client":"Customer",res.name],["Email",res.email],[lang==="fr"?"Montant":"Amount",fmtP(res.amount)],[lang==="fr"?"Paiement":"Payment",(res.payMethod||"").toUpperCase()],[lang==="fr"?"Date":"Date",fmtD(res.createdAt)]].map(([k,v])=>(<div key={k} style={{display:"flex",justifyContent:"space-between",gap:"0.5rem",flexWrap:"wrap"}}><span style={{color:C.textL}}>{k}</span><span style={{fontWeight:600,color:C.text,fontFamily:k.includes("#")||k.includes("N°")?"monospace":"inherit"}}>{v}</span></div>))}
           </div>
-        ))}
+          {res.status==="validated"&&res.downloadUrl&&<div style={{marginTop:"1.25rem",background:C.greenL,border:`1.5px solid ${C.green}`,borderRadius:12,padding:"1.25rem"}}><div style={{fontWeight:700,color:C.green,marginBottom:"0.75rem"}}>📥 {t.dlNote}</div><a href={res.downloadUrl} target="_blank" rel="noreferrer" style={{...B.gold,textDecoration:"none",display:"inline-flex",gap:"0.4rem"}}>{t.dlBtn}</a></div>}
+          {res.status==="rejected"&&<div style={{marginTop:"1rem"}}><a href={waLink(cfg.waNumber,lang==="fr"?`Bonjour, commande ${res.id} rejetée.`:`Hello, order ${res.id} rejected.`)} target="_blank" rel="noreferrer" style={{...B.wa,textDecoration:"none"}}>💬 WhatsApp</a></div>}
+        </div>:<div style={{marginTop:"1.5rem",background:C.redL,border:`1px solid ${C.red}`,borderRadius:10,padding:"1rem",color:C.red,textAlign:"center"}}>{t.notFound}</div>)}
       </div>
-      <div style={{marginTop:"3rem",background:C.navyD,borderRadius:16,padding:"2.5rem",textAlign:"center",color:"#fff"}}>
-        <h2 style={{fontWeight:800,fontSize:"1.4rem",color:C.goldB,marginBottom:"1.5rem"}}>{lang==="fr"?"Comment passer une commande ?":"How to place an order?"}</h2>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(170px,1fr))",gap:"1.25rem"}}>
-          {[["🛒",lang==="fr"?"Choisissez votre produit":"Choose your product"],["📝",lang==="fr"?"Remplissez le formulaire":"Fill the form"],["💬",lang==="fr"?"Contactez-nous WhatsApp":"Contact us WhatsApp"],["📧",lang==="fr"?"Recevez votre fichier":"Receive your file"]].map(([ic,txt],i)=>(
-            <div key={i} style={{background:"rgba(255,255,255,0.06)",borderRadius:12,padding:"1.25rem"}}>
-              <div style={{fontSize:"2rem",marginBottom:"0.5rem"}}>{ic}</div>
-              <div style={{fontSize:"0.82rem",color:"rgba(255,255,255,0.75)"}}><b style={{color:C.goldB}}>{i+1}.</b> {txt}</div>
-            </div>
-          ))}
+      <div style={{textAlign:"center",marginTop:"1.5rem",display:"flex",gap:"1rem",justifyContent:"center",flexWrap:"wrap"}}>
+        <a href={waLink(cfg.waNumber,"Bonjour, j'ai besoin d'aide pour ma commande.")} target="_blank" rel="noreferrer" style={{...B.wa,fontSize:"0.88rem",textDecoration:"none"}}>💬 WhatsApp</a>
+        <a href={cfg.facebook} target="_blank" rel="noreferrer" style={{background:C.fb,color:"#fff",border:"none",borderRadius:9,padding:"0.6rem 1.2rem",fontWeight:700,textDecoration:"none",fontSize:"0.88rem"}}>🔵 Facebook</a>
+      </div>
+    </div>);
+  };
+ 
+  const ContactPage=()=>(<div style={{maxWidth:960,margin:"0 auto",padding:"4rem 1rem"}} className="fade">
+    <div style={{textAlign:"center",marginBottom:"3rem"}}><h1 style={{fontWeight:800,fontSize:"2rem",color:C.text,marginBottom:"0.75rem"}}>{t.contT}</h1><p style={{color:C.textL,maxWidth:560,margin:"0 auto",lineHeight:1.7}}>{t.contS}</p></div>
+    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:"1.5rem"}}>
+      {[{ic:"💬",title:"WhatsApp",val:cfg.waDisplay,href:waLink(cfg.waNumber,"Bonjour!"),btn:lang==="fr"?"Envoyer message":"Send message",col:"#25D366"},{ic:"🔵",title:"Facebook",val:"Experts Cas Consulting",href:cfg.facebook,btn:lang==="fr"?"Visiter":"Visit",col:C.fb},{ic:"▶",title:"YouTube",val:"@Experts-CasConsulting",href:cfg.youtube,btn:lang==="fr"?"Voir vidéos":"Watch videos",col:"#FF0000"},{ic:"📧",title:"Email",val:cfg.email,href:`mailto:${cfg.email}`,btn:lang==="fr"?"Envoyer email":"Send email",col:C.navy},{ic:"📍",title:lang==="fr"?"Adresse":"Address",val:cfg.location,href:null,btn:null,col:C.gold}].map(({ic,title,val,href,btn,col})=>(
+        <div key={title} style={{background:C.white,borderRadius:14,padding:"2rem",textAlign:"center",boxShadow:"0 2px 12px rgba(11,37,69,0.08)",borderTop:`3px solid ${col}`}}>
+          <div style={{fontSize:"2.5rem",marginBottom:"0.75rem"}}>{ic}</div>
+          <div style={{fontWeight:700,color:C.navy,marginBottom:"0.4rem"}}>{title}</div>
+          <div style={{color:C.textL,fontSize:"0.83rem",marginBottom:href?"1rem":"0",wordBreak:"break-all",lineHeight:1.4}}>{val}</div>
+          {href&&<a href={href} target="_blank" rel="noreferrer" style={{background:col,color:"#fff",border:"none",borderRadius:8,padding:"0.6rem 1.2rem",fontWeight:700,textDecoration:"none",display:"inline-block",fontSize:"0.84rem"}}>{btn}</a>}
         </div>
-      </div>
+      ))}
     </div>
-  );
-
-  // ══════════════════════════════════════
-  // ADMIN LOGIN
-  // ══════════════════════════════════════
-  const AdminLoginPage = () => {
-    const [pw,setPw]=useState(""); const [err,setErr]=useState("");
-    const login=()=>{ if(pw===ADMIN_PASS){setAdminAuth(true);setAdminTab("dashboard");setPage("admin");}else setErr(t.wrongPass); };
-    return(
-      <div style={{maxWidth:400,margin:"5rem auto",padding:"0 1rem"}}>
-        <div style={{background:C.white,borderRadius:20,padding:"3rem",boxShadow:"0 4px 24px rgba(11,37,69,0.12)"}}>
-          <div style={{textAlign:"center",marginBottom:"2rem"}}>
-            <Logo size={56}/>
-            <h1 style={{fontWeight:800,fontSize:"1.3rem",color:C.navy,marginTop:"1rem"}}>Experts Cas Consulting</h1>
-            <p style={{color:C.textL,fontSize:"0.87rem",marginTop:"0.3rem"}}>{t.adminT}</p>
-          </div>
-          <label style={{display:"block",fontWeight:600,color:C.text,marginBottom:"0.4rem",fontSize:"0.88rem"}}>{t.passL}</label>
-          <input type="password" value={pw} onChange={e=>setPw(e.target.value)} onKeyDown={e=>e.key==="Enter"&&login()} style={{...INP,marginBottom:"1rem"}} placeholder="••••••••"/>
-          {err&&<div style={{color:C.red,fontSize:"0.85rem",marginBottom:"0.75rem"}}>{err}</div>}
-          <button onClick={login} style={{...B.gold,width:"100%",padding:"0.85rem"}}>{t.loginBtn}</button>
-          <p style={{textAlign:"center",color:C.textL,fontSize:"0.73rem",marginTop:"1.25rem"}}>{t.adminHint}</p>
+  </div>);
+  // ═══ ADMIN LOGIN (sans indice visible) ═══
+  const AdminLoginPage=()=>{
+    const [pw,setPw]=useState("");const [err,setErr]=useState("");const [show,setShow]=useState(false);
+    const login=()=>{if(pw===cfg.adminPass){setAdminAuth(true);setAdminTab("dashboard");setPage("admin");}else setErr(t.wrongPass);};
+    return(<div style={{maxWidth:400,margin:"5rem auto",padding:"0 1rem"}}>
+      <div style={{background:C.white,borderRadius:20,padding:"3rem",boxShadow:"0 4px 24px rgba(11,37,69,0.12)"}}>
+        <div style={{textAlign:"center",marginBottom:"2rem"}}><Logo size={56}/><h1 style={{fontWeight:800,fontSize:"1.3rem",color:C.navy,marginTop:"1rem"}}>Experts Cas Consulting</h1><p style={{color:C.textL,fontSize:"0.87rem",marginTop:"0.3rem"}}>{t.adminT}</p></div>
+        <label style={{display:"block",fontWeight:600,color:C.text,marginBottom:"0.4rem",fontSize:"0.88rem"}}>{t.passL}</label>
+        <div style={{position:"relative"}}>
+          <input type={show?"text":"password"} value={pw} onChange={e=>setPw(e.target.value)} onKeyDown={e=>e.key==="Enter"&&login()} style={{...INP,marginBottom:"1rem",paddingRight:"3rem"}} placeholder="••••••••"/>
+          <button onClick={()=>setShow(s=>!s)} style={{position:"absolute",right:10,top:11,background:"none",border:"none",cursor:"pointer",color:C.textL,fontSize:"1.1rem"}}>{show?"🙈":"👁"}</button>
         </div>
+        {err&&<div style={{color:C.red,fontSize:"0.85rem",marginBottom:"0.75rem"}}>{err}</div>}
+        <button onClick={login} style={{...B.gold,width:"100%",padding:"0.85rem"}}>{t.loginBtn}</button>
       </div>
-    );
+    </div>);
   };
-
-  // ══════════════════════════════════════
-  // ADMIN DASHBOARD
-  // ══════════════════════════════════════
-  const AdminPage = () => {
-    const [showForm,setShowForm]=useState(false);
-    const [editId,setEditId]=useState(null);
-    const [filter,setFilter]=useState("all");
-    const [copiedId,setCopiedId]=useState(null);
+ 
+  // ═══ ADMIN PANEL ═══
+  const AdminPage=()=>{
+    const [showForm,setShowForm]=useState(false);const [editId,setEditId]=useState(null);
+    const [filter,setFilter]=useState("all");const [copiedId,setCopiedId]=useState(null);
     const empty={title_fr:"",title_en:"",desc_fr:"",desc_en:"",price:"",originalPrice:"",category:"excel",fileUrl:"",emoji:"📊",featured:false};
     const [form,setForm]=useState(empty);
     const upd=(k,v)=>setForm(f=>({...f,[k]:v}));
     const openAdd=()=>{setForm(empty);setEditId(null);setShowForm(true);};
     const openEdit=p=>{setForm({...p,price:String(p.price),originalPrice:String(p.originalPrice||"")});setEditId(p.id);setShowForm(true);};
-    const saveForm=()=>{
-      if(!form.title_fr.trim()||!form.price)return;
-      const e={...form,price:parseInt(form.price)||0,originalPrice:parseInt(form.originalPrice)||0,id:editId||("p"+Date.now())};
-      saveProds(editId?products.map(p=>p.id===editId?e:p):[...products,e]);
-      setShowForm(false); showToast(lang==="fr"?"Produit enregistré !":"Product saved!");
-    };
-    const delProd=id=>{if(!window.confirm(t.confirmDel))return;saveProds(products.filter(p=>p.id!==id));showToast(lang==="fr"?"Supprimé":"Deleted",false);};
+    const saveForm=async()=>{if(!form.title_fr.trim()||!form.price)return;const e={...form,price:parseInt(form.price)||0,originalPrice:parseInt(form.originalPrice)||0,id:editId||("p"+Date.now())};await saveProds(editId?products.map(p=>p.id===editId?e:p):[...products,e]);setShowForm(false);showToast(lang==="fr"?"Produit enregistré !":"Saved!");};
+    const delProd=async id=>{if(!window.confirm(t.confirmDel))return;await saveProds(products.filter(p=>p.id!==id));showToast(lang==="fr"?"Supprimé":"Deleted",false);};
     const copyLink=(url,id)=>{navigator.clipboard.writeText(url).then(()=>{setCopiedId(id);setTimeout(()=>setCopiedId(null),2000);});};
     const filtOrders=filter==="all"?orders:orders.filter(o=>o.status===filter);
     const stats={total:orders.length,revenue:orders.filter(o=>o.status==="validated").reduce((s,o)=>s+o.amount,0),pending:orders.filter(o=>o.status==="pending").length,validated:orders.filter(o=>o.status==="validated").length};
-    const tabB=(id,lbl,ic)=><button key={id} onClick={()=>setAdminTab(id)} style={{background:adminTab===id?C.navy:"transparent",color:adminTab===id?"#fff":C.textM,border:"none",borderRadius:8,padding:"0.62rem 1.1rem",fontWeight:600,cursor:"pointer",fontSize:"0.87rem",display:"flex",alignItems:"center",gap:"0.4rem"}}><span>{ic}</span>{lbl}</button>;
-    return(
-      <div style={{minHeight:"calc(100vh - 68px)"}}>
-        <div style={{background:C.navyD,color:"#fff",padding:"0.9rem 1.5rem",borderBottom:"1px solid rgba(255,255,255,0.08)"}}>
-          <div style={{maxWidth:1140,margin:"0 auto",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:"0.75rem"}}>
-            <div style={{display:"flex",gap:"0.2rem",flexWrap:"wrap"}}>
-              {tabB("dashboard",t.dashboard,"📊")}
-              {tabB("products",t.products,"📦")}
-              {tabB("orders",t.orders,"🧾")}
+    const tabB=(id,lbl,ic)=><button key={id} onClick={()=>setAdminTab(id)} style={{background:adminTab===id?C.navy:"transparent",color:adminTab===id?"#fff":C.textM,border:"none",borderRadius:8,padding:"0.62rem 1rem",fontWeight:600,cursor:"pointer",fontSize:"0.85rem",display:"flex",alignItems:"center",gap:"0.4rem"}}><span>{ic}</span>{lbl}</button>;
+ 
+    // PARAMETRES
+    const SettingsPanel=()=>{
+      const [stab,setStab]=useState("logo");
+      const [sf,setSf]=useState({...cfg});
+      const updS=(k,v)=>setSf(f=>({...f,[k]:v}));
+      const [cloudMsg,setCloudMsg]=useState("");const [loading,setLoading]=useState(false);
+      const [curP,setCurP]=useState("");const [newP,setNewP]=useState("");const [conP,setConP]=useState("");
+      const [pErr,setPErr]=useState("");const [pOk,setPOk]=useState(false);
+ 
+      const saveSection=async keys=>{const patch={};keys.forEach(k=>patch[k]=sf[k]);const m={...cfg,...patch};await saveCfg2(m);showToast(t.settingsSaved);};
+      const handleLogo=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>updS("logoUrl",ev.target.result);r.readAsDataURL(f);};
+      const testConn=async()=>{setLoading(true);setCloudMsg("");const ok=await cloudRead(sf.binProds,sf.cloudKey);setCloudMsg(ok?t.cloudOK:t.cloudFail);setLoading(false);};
+      const mkBins=async()=>{setLoading(true);setCloudMsg("");const bp=await cloudCreate(sf.cloudKey,"ecc-produits",products);const bo=await cloudCreate(sf.cloudKey,"ecc-commandes",orders);if(bp&&bo){const m={...cfg,...sf,binProds:bp,binOrders:bo};updS("binProds",bp);updS("binOrders",bo);await saveCfg2(m);setCloudMsg(t.binsCreated);}else setCloudMsg(t.cloudFail);setLoading(false);};
+      const chgPass=async()=>{setPErr("");setPOk(false);if(curP!==cfg.adminPass){setPErr(t.wrongPass);return;}if(newP!==conP){setPErr(t.passMatch);return;}if(newP.length<6){setPErr(lang==="fr"?"Minimum 6 caractères":"Minimum 6 characters");return;}await saveCfg2({...cfg,adminPass:newP});setCurP("");setNewP("");setConP("");setPOk(true);setTimeout(()=>setPOk(false),3000);};
+ 
+      const stabs=[["logo","🖼",t.setLogo],["contact","📞",t.setContact],["security","🔒",t.setSecurity],["cloud","☁️",t.setCloud]];
+      return(<div>
+        <div style={{display:"flex",gap:"0.4rem",marginBottom:"1.5rem",flexWrap:"wrap",background:C.bg,borderRadius:10,padding:"0.4rem"}}>
+          {stabs.map(([id,ic,lbl])=>(<button key={id} onClick={()=>setStab(id)} style={{background:stab===id?C.white:"transparent",color:stab===id?C.navy:C.textM,border:"none",borderRadius:8,padding:"0.6rem 1rem",fontWeight:stab===id?700:500,cursor:"pointer",fontSize:"0.85rem",display:"flex",alignItems:"center",gap:"0.4rem",boxShadow:stab===id?"0 1px 4px rgba(11,37,69,0.1)":"none"}}>{ic} {lbl}</button>))}
+        </div>
+ 
+        {stab==="logo"&&<div style={{background:C.white,borderRadius:14,padding:"2rem",boxShadow:"0 2px 10px rgba(11,37,69,0.07)"}}>
+          <h3 style={{fontWeight:700,color:C.navy,marginBottom:"1.5rem"}}>🖼 {t.setLogo}</h3>
+          <div style={{display:"flex",gap:"2rem",alignItems:"flex-start",flexWrap:"wrap",marginBottom:"1.5rem"}}>
+            <div style={{textAlign:"center"}}><div style={{marginBottom:"0.5rem",fontSize:"0.82rem",color:C.textL}}>{lang==="fr"?"Aperçu":"Preview"}</div>{sf.logoUrl?<img src={sf.logoUrl} alt="Logo" style={{width:80,height:80,objectFit:"contain",borderRadius:12,border:`1px solid ${C.border}`}}/>:<LogoSVG size={80}/>}</div>
+            <div style={{flex:1,minWidth:240}}>
+              <label style={{display:"block",fontWeight:600,color:C.text,fontSize:"0.87rem",marginBottom:"0.4rem"}}>{t.logoUrl}</label>
+              <input value={sf.logoUrl||""} onChange={e=>updS("logoUrl",e.target.value)} placeholder="https://..." style={{...INP,marginBottom:"1rem"}}/>
+              <label style={{display:"block",fontWeight:600,color:C.text,fontSize:"0.87rem",marginBottom:"0.4rem"}}>{t.logoUpload}</label>
+              <input type="file" accept="image/*" onChange={handleLogo} style={{fontSize:"0.85rem",color:C.textM}}/>
             </div>
+          </div>
+          <div style={{display:"flex",gap:"0.75rem",flexWrap:"wrap"}}>
+            <button onClick={()=>saveSection(["logoUrl"])} style={B.gold}>{t.save}</button>
+            <button onClick={()=>{updS("logoUrl","");saveCfg2({...cfg,logoUrl:""});showToast(lang==="fr"?"Logo réinitialisé":"Logo reset");}} style={B.ghost}>{lang==="fr"?"Logo par défaut":"Default logo"}</button>
+          </div>
+        </div>}
+ 
+        {stab==="contact"&&<div style={{background:C.white,borderRadius:14,padding:"2rem",boxShadow:"0 2px 10px rgba(11,37,69,0.07)"}}>
+          <h3 style={{fontWeight:700,color:C.navy,marginBottom:"1.5rem"}}>📞 {t.setContact}</h3>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1rem"}}>
+            {[[t.waNum,"waNumber"],[t.waDisp,"waDisplay"],[t.setEmail,"email"],[t.setFb,"facebook"],[t.setYt,"youtube"],[t.setLoc,"location"]].map(([lbl,key])=>(<div key={key}><label style={{display:"block",fontWeight:600,color:C.text,fontSize:"0.85rem",marginBottom:"0.35rem"}}>{lbl}</label><input value={sf[key]||""} onChange={e=>updS(key,e.target.value)} style={INP}/></div>))}
+          </div>
+          <button onClick={()=>saveSection(["waNumber","waDisplay","email","facebook","youtube","location"])} style={{...B.gold,marginTop:"1.5rem"}}>{t.save}</button>
+        </div>}
+ 
+        {stab==="security"&&<div style={{background:C.white,borderRadius:14,padding:"2rem",boxShadow:"0 2px 10px rgba(11,37,69,0.07)"}}>
+          <h3 style={{fontWeight:700,color:C.navy,marginBottom:"1.5rem"}}>🔒 {t.setSecurity}</h3>
+          <div style={{display:"flex",flexDirection:"column",gap:"1rem",maxWidth:400}}>
+            {[[t.curPass,curP,setCurP],[t.newPass,newP,setNewP],[t.confPass,conP,setConP]].map(([lbl,val,setter],i)=>(<div key={i}><label style={{display:"block",fontWeight:600,color:C.text,fontSize:"0.87rem",marginBottom:"0.4rem"}}>{lbl}</label><input type="password" value={val} onChange={e=>setter(e.target.value)} style={INP} placeholder="••••••••"/></div>))}
+          </div>
+          {pErr&&<div style={{color:C.red,fontSize:"0.85rem",marginTop:"0.75rem"}}>{pErr}</div>}
+          {pOk&&<div style={{color:C.green,fontSize:"0.85rem",marginTop:"0.75rem"}}>{t.passSaved}</div>}
+          <button onClick={chgPass} style={{...B.gold,marginTop:"1.25rem"}}>{lang==="fr"?"Changer le mot de passe":"Change password"}</button>
+        </div>}
+ 
+        {stab==="cloud"&&<div style={{background:C.white,borderRadius:14,padding:"2rem",boxShadow:"0 2px 10px rgba(11,37,69,0.07)"}}>
+          <h3 style={{fontWeight:700,color:C.navy,marginBottom:"0.75rem"}}>☁️ {t.setCloud}</h3>
+          <div style={{background:`linear-gradient(135deg,${C.navyD},${C.navy})`,borderRadius:12,padding:"1.25rem",color:"rgba(255,255,255,0.8)",fontSize:"0.84rem",lineHeight:1.8,marginBottom:"1.5rem"}}>
+            <div style={{fontWeight:700,color:C.goldB,marginBottom:"0.5rem"}}>📋 {lang==="fr"?"Comment configurer ?":"How to configure?"}</div>
+            <div>1. Allez sur <b style={{color:C.goldB}}>jsonbin.io</b> → créez un compte gratuit</div>
+            <div>2. Cliquez votre avatar → <b style={{color:C.goldB}}>"API Keys"</b> → copiez votre <b style={{color:C.goldB}}>"Master Key"</b></div>
+            <div>3. Collez la clé ci-dessous puis cliquez <b style={{color:C.goldB}}>"{t.createBins}"</b></div>
+            <div>4. ✅ Toutes vos modifications seront synchronisées sur tous vos appareils !</div>
+          </div>
+          <div style={{display:"flex",flexDirection:"column",gap:"1rem",marginBottom:"1.5rem"}}>
+            {[[t.cloudKey,"cloudKey","$2a$10$..."],[t.binProds,"binProds","67abc123..."],[t.binOrders,"binOrders","67def456..."]].map(([lbl,key,ph])=>(<div key={key}><label style={{display:"block",fontWeight:600,color:C.text,fontSize:"0.85rem",marginBottom:"0.35rem"}}>{lbl}</label><input value={sf[key]||""} onChange={e=>updS(key,e.target.value)} style={INP} placeholder={ph}/></div>))}
+          </div>
+          {cloudMsg&&<div style={{padding:"0.75rem 1rem",borderRadius:9,background:cloudMsg.includes("✅")?C.greenL:C.redL,color:cloudMsg.includes("✅")?C.green:C.red,fontSize:"0.88rem",marginBottom:"1rem",fontWeight:600}}>{cloudMsg}</div>}
+          <div style={{display:"flex",gap:"0.75rem",flexWrap:"wrap"}}>
+            <button onClick={()=>saveSection(["cloudKey","binProds","binOrders"])} style={B.gold}>{t.save}</button>
+            <button onClick={testConn} disabled={loading} style={{...B.navy,opacity:loading?0.7:1}}>{loading?"…":t.testCloud}</button>
+            <button onClick={mkBins} disabled={loading} style={{...B.sm(C.green),padding:"0.7rem 1rem",fontSize:"0.88rem",opacity:loading?0.7:1}}>{loading?"…":t.createBins}</button>
+          </div>
+          {cfg.cloudKey&&cfg.binProds&&cfg.binOrders&&<div style={{marginTop:"1rem"}}><button onClick={syncNow} disabled={syncing} style={{...B.outline,display:"flex",alignItems:"center",gap:"0.4rem",opacity:syncing?0.7:1}}>{syncing?"⏳":""}{t.syncNow}</button></div>}
+        </div>}
+      </div>);
+    };
+ 
+    return(<div style={{minHeight:"calc(100vh - 68px)"}}>
+      <div style={{background:C.navyD,color:"#fff",padding:"0.9rem 1.5rem",borderBottom:"1px solid rgba(255,255,255,0.08)"}}>
+        <div style={{maxWidth:1140,margin:"0 auto",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:"0.75rem"}}>
+          <div style={{display:"flex",gap:"0.2rem",flexWrap:"wrap"}}>
+            {tabB("dashboard",t.dashboard,"📊")}{tabB("products",t.products,"📦")}{tabB("orders",t.orders,"🧾")}{tabB("settings",t.settings,"⚙️")}
+          </div>
+          <div style={{display:"flex",gap:"0.75rem",alignItems:"center"}}>
+            {cfg.cloudKey&&cfg.binProds&&cfg.binOrders&&<button onClick={syncNow} disabled={syncing} style={{background:"rgba(255,255,255,0.1)",color:"rgba(255,255,255,0.85)",border:"none",borderRadius:7,padding:"0.45rem 0.85rem",cursor:syncing?"default":"pointer",fontSize:"0.8rem"}}>{syncing?"⏳ Sync…":"🔄 Sync"}</button>}
             <button onClick={()=>{setAdminAuth(false);nav("home");}} style={{background:"rgba(255,255,255,0.08)",color:"rgba(255,255,255,0.8)",border:"none",borderRadius:7,padding:"0.5rem 1rem",cursor:"pointer",fontSize:"0.85rem"}}>{t.logout} ⏏</button>
           </div>
         </div>
-        <div style={{maxWidth:1140,margin:"0 auto",padding:"2rem 1rem"}}>
-
-          {/* DASHBOARD */}
-          {adminTab==="dashboard"&&<div>
-            <h2 style={{fontWeight:800,fontSize:"1.5rem",color:C.text,marginBottom:"1.75rem"}}>{t.dashboard}</h2>
-            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(185px,1fr))",gap:"1.25rem",marginBottom:"2rem"}}>
-              {[[t.totOrders,stats.total,"🧾",C.navy],[t.revenue,fmtP(stats.revenue),"💰",C.green],[t.pendingC,stats.pending,"⏳","#B45309"],[t.validatedC,stats.validated,"✅",C.green]].map(([lbl,val,ic,col])=>(
-                <div key={lbl} style={{background:C.white,borderRadius:14,padding:"1.5rem",boxShadow:"0 2px 10px rgba(11,37,69,0.07)",borderLeft:`4px solid ${col}`}}>
-                  <div style={{fontSize:"1.8rem",marginBottom:"0.4rem"}}>{ic}</div>
-                  <div style={{fontSize:"1.6rem",fontWeight:800,color:col,marginBottom:"0.2rem"}}>{val}</div>
-                  <div style={{fontSize:"0.82rem",color:C.textL}}>{lbl}</div>
-                </div>
-              ))}
-            </div>
-            <div style={{background:C.white,borderRadius:14,padding:"1.5rem",boxShadow:"0 2px 10px rgba(11,37,69,0.07)"}}>
-              <h3 style={{fontWeight:700,color:C.navy,marginBottom:"1rem",fontSize:"1rem"}}>{lang==="fr"?"Dernières commandes":"Latest orders"}</h3>
-              {orders.slice(0,6).map(o=>(
-                <div key={o.id} style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"0.75rem 0",borderBottom:`1px solid ${C.border}`,flexWrap:"wrap",gap:"0.5rem"}}>
-                  <div style={{display:"flex",gap:"0.75rem",alignItems:"center",flexWrap:"wrap"}}>
-                    <span style={{fontWeight:800,color:C.navy,fontSize:"0.87rem",fontFamily:"monospace"}}>{o.id}</span>
-                    <span style={{color:C.textL,fontSize:"0.82rem"}}>{o.name}</span>
-                    <span style={{color:C.textL,fontSize:"0.77rem"}}>{fmtD(o.createdAt)}</span>
-                  </div>
-                  <div style={{display:"flex",gap:"0.75rem",alignItems:"center"}}>
-                    <span style={{fontWeight:700,color:C.gold,fontSize:"0.9rem"}}>{fmtP(o.amount)}</span>
-                    <span style={{background:{pending:"#FFF8E1",validated:C.greenL,rejected:C.redL}[o.status],color:{pending:"#B45309",validated:C.green,rejected:C.red}[o.status],borderRadius:20,padding:"0.18rem 0.65rem",fontSize:"0.72rem",fontWeight:700}}>{o.status}</span>
-                  </div>
-                </div>
-              ))}
-              {orders.length===0&&<p style={{color:C.textL,fontSize:"0.88rem"}}>{t.noOrders}</p>}
-            </div>
-          </div>}
-
-          {/* PRODUCTS */}
-          {adminTab==="products"&&<div>
-            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"1.75rem",flexWrap:"wrap",gap:"1rem"}}>
-              <h2 style={{fontWeight:800,fontSize:"1.5rem",color:C.text}}>{t.products} ({products.length})</h2>
-              <button onClick={openAdd} style={B.gold}>{t.addProd}</button>
-            </div>
-            {showForm&&<div style={{background:C.white,borderRadius:14,padding:"2rem",boxShadow:"0 4px 20px rgba(11,37,69,0.12)",marginBottom:"2rem"}}>
-              <h3 style={{fontWeight:700,color:C.navy,marginBottom:"1.5rem"}}>{editId?t.edit:t.addProd}</h3>
-              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1rem"}}>
-                {[[t.pNameFr,"title_fr"],[t.pNameEn,"title_en"]].map(([lbl,key])=>(
-                  <div key={key}><label style={{display:"block",fontWeight:600,fontSize:"0.85rem",color:C.text,marginBottom:"0.35rem"}}>{lbl}</label><input value={form[key]} onChange={e=>upd(key,e.target.value)} style={INP}/></div>
-                ))}
-              </div>
-              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1rem",marginTop:"1rem"}}>
-                {[[t.pDescFr,"desc_fr"],[t.pDescEn,"desc_en"]].map(([lbl,key])=>(
-                  <div key={key}><label style={{display:"block",fontWeight:600,fontSize:"0.85rem",color:C.text,marginBottom:"0.35rem"}}>{lbl}</label><textarea value={form[key]} onChange={e=>upd(key,e.target.value)} style={{...INP,minHeight:85}}/></div>
-                ))}
-              </div>
-              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 1fr",gap:"1rem",marginTop:"1rem"}}>
-                <div><label style={{display:"block",fontWeight:600,fontSize:"0.85rem",color:C.text,marginBottom:"0.35rem"}}>{t.pOldPrice}</label><input type="number" value={form.originalPrice} onChange={e=>upd("originalPrice",e.target.value)} placeholder="Ex: 40000" style={INP}/></div>
-                <div><label style={{display:"block",fontWeight:600,fontSize:"0.85rem",color:C.text,marginBottom:"0.35rem"}}>{t.pPrice}</label><input type="number" value={form.price} onChange={e=>upd("price",e.target.value)} placeholder="Ex: 25000" style={INP}/></div>
-                <div><label style={{display:"block",fontWeight:600,fontSize:"0.85rem",color:C.text,marginBottom:"0.35rem"}}>{t.pCat}</label><select value={form.category} onChange={e=>upd("category",e.target.value)} style={INP}>{CATS.filter(c=>c!=="all").map(c=><option key={c} value={c}>{CLAB[lang][c]}</option>)}</select></div>
-                <div><label style={{display:"block",fontWeight:600,fontSize:"0.85rem",color:C.text,marginBottom:"0.35rem"}}>{t.pEmoji}</label><input value={form.emoji} onChange={e=>upd("emoji",e.target.value)} style={{...INP,fontSize:"1.4rem"}}/></div>
-              </div>
-              <div style={{marginTop:"1rem"}}><label style={{display:"block",fontWeight:600,fontSize:"0.85rem",color:C.text,marginBottom:"0.35rem"}}>{t.pFile}</label><input value={form.fileUrl} onChange={e=>upd("fileUrl",e.target.value)} placeholder="https://drive.google.com/file/d/..." style={INP}/></div>
-              <label style={{display:"flex",alignItems:"center",gap:"0.5rem",marginTop:"1rem",cursor:"pointer",fontSize:"0.88rem",color:C.textM}}><input type="checkbox" checked={form.featured} onChange={e=>upd("featured",e.target.checked)} style={{width:16,height:16}}/>{t.pFeat}</label>
-              <div style={{display:"flex",gap:"0.75rem",marginTop:"1.5rem"}}>
-                <button onClick={saveForm} style={B.gold}>{t.save}</button>
-                <button onClick={()=>setShowForm(false)} style={B.ghost}>{t.cancel}</button>
-              </div>
-            </div>}
-            <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(300px,1fr))",gap:"1rem"}}>
-              {products.map(p=>(
-                <div key={p.id} style={{background:C.white,borderRadius:12,padding:"1.25rem",boxShadow:"0 1px 8px rgba(11,37,69,0.07)",display:"flex",gap:"0.9rem",alignItems:"flex-start"}}>
-                  <div style={{background:`linear-gradient(135deg,${C.navy},${C.navyL})`,borderRadius:10,width:52,height:52,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"1.6rem",flexShrink:0}}>{p.emoji}</div>
-                  <div style={{flex:1,minWidth:0}}>
-                    <div style={{fontWeight:700,color:C.text,fontSize:"0.9rem",marginBottom:"0.22rem",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{lang==="fr"?p.title_fr:p.title_en}</div>
-                    <div style={{fontSize:"0.74rem",color:C.textL,marginBottom:"0.4rem"}}>{CLAB[lang][p.category]} {p.featured&&<span style={{background:C.goldL,color:C.gold,fontWeight:700,borderRadius:10,padding:"0.07rem 0.4rem",fontSize:"0.67rem"}}>★ phare</span>}</div>
-                    <PriceTag p={p}/>
-                  </div>
-                  <div style={{display:"flex",flexDirection:"column",gap:"0.4rem",flexShrink:0}}>
-                    <button onClick={()=>openEdit(p)} style={B.sm(C.navy)}>{t.edit}</button>
-                    <button onClick={()=>delProd(p.id)} style={B.sm(C.red)}>{t.del}</button>
-                  </div>
-                </div>
-              ))}
-            </div>
-            {products.length===0&&<p style={{color:C.textL,textAlign:"center",padding:"3rem"}}>{t.noProds}</p>}
-          </div>}
-
-          {/* ORDERS */}
-          {adminTab==="orders"&&<div>
-            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"1.75rem",flexWrap:"wrap",gap:"1rem"}}>
-              <h2 style={{fontWeight:800,fontSize:"1.5rem",color:C.text}}>{t.orders} ({orders.length})</h2>
-              <div style={{display:"flex",gap:"0.4rem",flexWrap:"wrap"}}>
-                {[["all",t.allOrders],["pending","⏳"],["validated","✅"],["rejected","❌"]].map(([val,lbl])=>(
-                  <button key={val} onClick={()=>setFilter(val)} style={{background:filter===val?C.navy:"#fff",color:filter===val?"#fff":C.textM,border:`1.5px solid ${filter===val?C.navy:C.border}`,borderRadius:7,padding:"0.45rem 0.85rem",fontWeight:600,cursor:"pointer",fontSize:"0.8rem"}}>{lbl}</button>
-                ))}
-              </div>
-            </div>
-            {filtOrders.length===0
-              ?<div style={{textAlign:"center",padding:"3rem",color:C.textL}}>{t.noOrders}</div>
-              :<div style={{display:"flex",flexDirection:"column",gap:"1rem"}}>
-                {filtOrders.map(o=>{
-                  const prod=products.find(p=>o.items?.includes(p.id));
-                  const s={pending:{bg:"#FFF8E1",col:"#B45309",border:"#F59E0B"},validated:{bg:C.greenL,col:C.green,border:C.green},rejected:{bg:C.redL,col:C.red,border:C.red}}[o.status]||{bg:"#eee",col:C.textM,border:C.border};
-                  return(
-                    <div key={o.id} style={{background:C.white,borderRadius:14,padding:"1.5rem",boxShadow:"0 1px 8px rgba(11,37,69,0.07)",borderLeft:`4px solid ${s.border}`}}>
-                      <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",flexWrap:"wrap",gap:"0.75rem",marginBottom:"1rem"}}>
-                        <div style={{display:"flex",gap:"0.75rem",alignItems:"center",flexWrap:"wrap"}}>
-                          <span style={{fontWeight:800,color:C.navy,fontSize:"1rem",fontFamily:"monospace"}}>{o.id}</span>
-                          <span style={{background:s.bg,color:s.col,borderRadius:20,padding:"0.2rem 0.7rem",fontSize:"0.72rem",fontWeight:700}}>{o.status}</span>
-                        </div>
-                        <span style={{fontWeight:800,color:C.gold,fontSize:"1.1rem"}}>{fmtP(o.amount)}</span>
-                      </div>
-                      <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(140px,1fr))",gap:"0.4rem 1rem",fontSize:"0.84rem",marginBottom:"1rem"}}>
-                        {[[lang==="fr"?"Client":"Customer",o.name],["Email",o.email],[lang==="fr"?"Téléphone":"Phone",o.phone],[lang==="fr"?"Paiement":"Payment",(o.payMethod||"").toUpperCase()],[lang==="fr"?"Date":"Date",fmtD(o.createdAt)]].map(([k,v])=>(
-                          <div key={k}><span style={{color:C.textL,fontSize:"0.77rem"}}>{k} </span><span style={{fontWeight:600,color:C.text}}>{v}</span></div>
-                        ))}
-                      </div>
-                      {prod&&<div style={{fontSize:"0.84rem",color:C.textM,marginBottom:"0.75rem"}}>📦 {lang==="fr"?prod.title_fr:prod.title_en}</div>}
-                      <div style={{display:"flex",gap:"0.5rem",flexWrap:"wrap",alignItems:"center"}}>
-                        {o.status==="pending"&&<>
-                          <button onClick={()=>validateOrder(o.id)} style={B.sm(C.green)}>{t.validate}</button>
-                          <button onClick={()=>rejectOrder(o.id)} style={B.sm(C.red)}>{t.reject}</button>
-                        </>}
-                        {o.status==="validated"&&o.downloadUrl&&<button onClick={()=>copyLink(o.downloadUrl,o.id)} style={B.sm(C.navy)}>{copiedId===o.id?t.copied:t.copyLink} 🔗</button>}
-                        <a href={waLink(lang==="fr"?`Bonjour ${o.name}, concernant votre commande ${o.id}…`:`Hello ${o.name}, regarding your order ${o.id}…`)} target="_blank" rel="noreferrer" style={{...B.sm("#25D366"),textDecoration:"none",display:"inline-flex",gap:"0.3rem",alignItems:"center"}}>💬 WA</a>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            }
-          </div>}
-
-        </div>
       </div>
-    );
+      <div style={{maxWidth:1140,margin:"0 auto",padding:"2rem 1rem"}}>
+ 
+        {adminTab==="dashboard"&&<div className="fade">
+          <h2 style={{fontWeight:800,fontSize:"1.5rem",color:C.text,marginBottom:"1.75rem"}}>{t.dashboard}</h2>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(185px,1fr))",gap:"1.25rem",marginBottom:"2rem"}}>
+            {[[t.totOrders,stats.total,"🧾",C.navy],[t.revenue,fmtP(stats.revenue),"💰",C.green],[t.pendingC,stats.pending,"⏳",C.orange],[t.validatedC,stats.validated,"✅",C.green]].map(([lbl,val,ic,col])=>(<div key={lbl} style={{background:C.white,borderRadius:14,padding:"1.5rem",boxShadow:"0 2px 10px rgba(11,37,69,0.07)",borderLeft:`4px solid ${col}`}}><div style={{fontSize:"1.8rem",marginBottom:"0.4rem"}}>{ic}</div><div style={{fontSize:"1.6rem",fontWeight:800,color:col,marginBottom:"0.2rem"}}>{val}</div><div style={{fontSize:"0.82rem",color:C.textL}}>{lbl}</div></div>))}
+          </div>
+          <div style={{background:C.white,borderRadius:14,padding:"1.5rem",boxShadow:"0 2px 10px rgba(11,37,69,0.07)"}}>
+            <h3 style={{fontWeight:700,color:C.navy,marginBottom:"1rem",fontSize:"1rem"}}>{lang==="fr"?"Dernières commandes":"Latest orders"}</h3>
+            {orders.slice(0,6).map(o=>(<div key={o.id} style={{display:"flex",alignItems:"center",justifyContent:"space-between",padding:"0.75rem 0",borderBottom:`1px solid ${C.border}`,flexWrap:"wrap",gap:"0.5rem"}}><div style={{display:"flex",gap:"0.75rem",alignItems:"center",flexWrap:"wrap"}}><span style={{fontWeight:800,color:C.navy,fontSize:"0.87rem",fontFamily:"monospace"}}>{o.id}</span><span style={{color:C.textL,fontSize:"0.82rem"}}>{o.name}</span><span style={{color:C.textL,fontSize:"0.77rem"}}>{fmtD(o.createdAt)}</span></div><div style={{display:"flex",gap:"0.75rem",alignItems:"center"}}><span style={{fontWeight:700,color:C.gold,fontSize:"0.9rem"}}>{fmtP(o.amount)}</span><span style={{background:{pending:"#FFF8E1",validated:C.greenL,rejected:C.redL}[o.status],color:{pending:"#B45309",validated:C.green,rejected:C.red}[o.status],borderRadius:20,padding:"0.18rem 0.65rem",fontSize:"0.72rem",fontWeight:700}}>{o.status}</span></div></div>))}
+            {orders.length===0&&<p style={{color:C.textL,fontSize:"0.88rem"}}>{t.noOrders}</p>}
+          </div>
+        </div>}
+ 
+        {adminTab==="products"&&<div className="fade">
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"1.75rem",flexWrap:"wrap",gap:"1rem"}}>
+            <h2 style={{fontWeight:800,fontSize:"1.5rem",color:C.text}}>{t.products} ({products.length})</h2>
+            <button onClick={openAdd} style={B.gold}>{t.addProd}</button>
+          </div>
+          {showForm&&<div style={{background:C.white,borderRadius:14,padding:"2rem",boxShadow:"0 4px 20px rgba(11,37,69,0.12)",marginBottom:"2rem"}}>
+            <h3 style={{fontWeight:700,color:C.navy,marginBottom:"1.5rem"}}>{editId?t.edit:t.addProd}</h3>
+            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1rem"}}>{[[t.pNameFr,"title_fr"],[t.pNameEn,"title_en"]].map(([lbl,key])=>(<div key={key}><label style={{display:"block",fontWeight:600,fontSize:"0.85rem",color:C.text,marginBottom:"0.35rem"}}>{lbl}</label><input value={form[key]} onChange={e=>upd(key,e.target.value)} style={INP}/></div>))}</div>
+            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"1rem",marginTop:"1rem"}}>{[[t.pDescFr,"desc_fr"],[t.pDescEn,"desc_en"]].map(([lbl,key])=>(<div key={key}><label style={{display:"block",fontWeight:600,fontSize:"0.85rem",color:C.text,marginBottom:"0.35rem"}}>{lbl}</label><textarea value={form[key]} onChange={e=>upd(key,e.target.value)} style={{...INP,minHeight:80}}/></div>))}</div>
+            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 1fr",gap:"1rem",marginTop:"1rem"}}>
+              <div><label style={{display:"block",fontWeight:600,fontSize:"0.85rem",color:C.text,marginBottom:"0.35rem"}}>{t.pOldPrice}</label><input type="number" value={form.originalPrice} onChange={e=>upd("originalPrice",e.target.value)} placeholder="40000" style={INP}/></div>
+              <div><label style={{display:"block",fontWeight:600,fontSize:"0.85rem",color:C.text,marginBottom:"0.35rem"}}>{t.pPrice}</label><input type="number" value={form.price} onChange={e=>upd("price",e.target.value)} placeholder="25000" style={INP}/></div>
+              <div><label style={{display:"block",fontWeight:600,fontSize:"0.85rem",color:C.text,marginBottom:"0.35rem"}}>{t.pCat}</label><select value={form.category} onChange={e=>upd("category",e.target.value)} style={INP}>{CATS.filter(c=>c!=="all").map(c=><option key={c} value={c}>{CLAB[lang][c]}</option>)}</select></div>
+              <div><label style={{display:"block",fontWeight:600,fontSize:"0.85rem",color:C.text,marginBottom:"0.35rem"}}>{t.pEmoji}</label><input value={form.emoji} onChange={e=>upd("emoji",e.target.value)} style={{...INP,fontSize:"1.4rem"}}/></div>
+            </div>
+            <div style={{marginTop:"1rem"}}><label style={{display:"block",fontWeight:600,fontSize:"0.85rem",color:C.text,marginBottom:"0.35rem"}}>{t.pFile}</label><input value={form.fileUrl} onChange={e=>upd("fileUrl",e.target.value)} placeholder="https://drive.google.com/file/d/..." style={INP}/></div>
+            <label style={{display:"flex",alignItems:"center",gap:"0.5rem",marginTop:"1rem",cursor:"pointer",fontSize:"0.88rem",color:C.textM}}><input type="checkbox" checked={form.featured} onChange={e=>upd("featured",e.target.checked)} style={{width:16,height:16}}/>{t.pFeat}</label>
+            <div style={{display:"flex",gap:"0.75rem",marginTop:"1.5rem"}}><button onClick={saveForm} style={B.gold}>{t.save}</button><button onClick={()=>setShowForm(false)} style={B.ghost}>{t.cancel}</button></div>
+          </div>}
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fill,minmax(300px,1fr))",gap:"1rem"}}>
+            {products.map(p=>(<div key={p.id} style={{background:C.white,borderRadius:12,padding:"1.25rem",boxShadow:"0 1px 8px rgba(11,37,69,0.07)",display:"flex",gap:"0.9rem",alignItems:"flex-start"}}>
+              <div style={{background:`linear-gradient(135deg,${C.navy},${C.navyL})`,borderRadius:10,width:52,height:52,display:"flex",alignItems:"center",justifyContent:"center",fontSize:"1.6rem",flexShrink:0}}>{p.emoji}</div>
+              <div style={{flex:1,minWidth:0}}><div style={{fontWeight:700,color:C.text,fontSize:"0.9rem",marginBottom:"0.22rem",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{lang==="fr"?p.title_fr:p.title_en}</div><div style={{fontSize:"0.74rem",color:C.textL,marginBottom:"0.4rem"}}>{CLAB[lang][p.category]} {p.featured&&<span style={{background:C.goldL,color:C.gold,fontWeight:700,borderRadius:10,padding:"0.07rem 0.4rem",fontSize:"0.67rem"}}>★ phare</span>}</div><PriceTag p={p}/></div>
+              <div style={{display:"flex",flexDirection:"column",gap:"0.4rem",flexShrink:0}}><button onClick={()=>openEdit(p)} style={B.sm(C.navy)}>{t.edit}</button><button onClick={()=>delProd(p.id)} style={B.sm(C.red)}>{t.del}</button></div>
+            </div>))}
+          </div>
+          {products.length===0&&<p style={{color:C.textL,textAlign:"center",padding:"3rem"}}>{t.noProds}</p>}
+        </div>}
+ 
+        {adminTab==="orders"&&<div className="fade">
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:"1.75rem",flexWrap:"wrap",gap:"1rem"}}>
+            <h2 style={{fontWeight:800,fontSize:"1.5rem",color:C.text}}>{t.orders} ({orders.length})</h2>
+            <div style={{display:"flex",gap:"0.4rem",flexWrap:"wrap"}}>
+              {[["all",t.allOrders],["pending","⏳"],["validated","✅"],["rejected","❌"]].map(([val,lbl])=>(<button key={val} onClick={()=>setFilter(val)} style={{background:filter===val?C.navy:"#fff",color:filter===val?"#fff":C.textM,border:`1.5px solid ${filter===val?C.navy:C.border}`,borderRadius:7,padding:"0.45rem 0.85rem",fontWeight:600,cursor:"pointer",fontSize:"0.8rem"}}>{lbl}</button>))}
+            </div>
+          </div>
+          {filtOrders.length===0?<div style={{textAlign:"center",padding:"3rem",color:C.textL}}>{t.noOrders}</div>:
+          <div style={{display:"flex",flexDirection:"column",gap:"1rem"}}>
+            {filtOrders.map(o=>{
+              const prod=products.find(p=>o.items?.includes(p.id));
+              const os={pending:{bg:"#FFF8E1",col:"#B45309",border:"#F59E0B"},validated:{bg:C.greenL,col:C.green,border:C.green},rejected:{bg:C.redL,col:C.red,border:C.red}}[o.status]||{bg:"#eee",col:C.textM,border:C.border};
+              return(<div key={o.id} style={{background:C.white,borderRadius:14,padding:"1.5rem",boxShadow:"0 1px 8px rgba(11,37,69,0.07)",borderLeft:`4px solid ${os.border}`}}>
+                <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",flexWrap:"wrap",gap:"0.75rem",marginBottom:"1rem"}}>
+                  <div style={{display:"flex",gap:"0.75rem",alignItems:"center",flexWrap:"wrap"}}>
+                    <span style={{fontWeight:800,color:C.navy,fontSize:"1rem",fontFamily:"monospace"}}>{o.id}</span>
+                    <span style={{background:os.bg,color:os.col,borderRadius:20,padding:"0.2rem 0.7rem",fontSize:"0.72rem",fontWeight:700}}>{o.status}</span>
+                  </div>
+                  <span style={{fontWeight:800,color:C.gold,fontSize:"1.1rem"}}>{fmtP(o.amount)}</span>
+                </div>
+                <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(140px,1fr))",gap:"0.4rem 1rem",fontSize:"0.84rem",marginBottom:"1rem"}}>
+                  {[[lang==="fr"?"Client":"Customer",o.name],["Email",o.email],[lang==="fr"?"Tél":"Phone",o.phone],[lang==="fr"?"Paiement":"Pay.",(o.payMethod||"").toUpperCase()],[lang==="fr"?"Date":"Date",fmtD(o.createdAt)]].map(([k,v])=>(<div key={k}><span style={{color:C.textL,fontSize:"0.77rem"}}>{k} </span><span style={{fontWeight:600,color:C.text}}>{v}</span></div>))}
+                </div>
+                {prod&&<div style={{fontSize:"0.84rem",color:C.textM,marginBottom:"0.75rem"}}>📦 {lang==="fr"?prod.title_fr:prod.title_en}</div>}
+                <div style={{display:"flex",gap:"0.5rem",flexWrap:"wrap",alignItems:"center"}}>
+                  {o.status==="pending"&&<><button onClick={()=>validateOrder(o.id)} style={B.sm(C.green)}>{t.validate}</button><button onClick={()=>rejectOrder(o.id)} style={B.sm(C.red)}>{t.reject}</button></>}
+                  {o.status==="validated"&&<><button onClick={()=>cancelValidation(o.id)} style={B.sm(C.orange)}>↩ {lang==="fr"?"Annuler valid.":"Cancel valid."}</button>{o.downloadUrl&&<button onClick={()=>copyLink(o.downloadUrl,o.id)} style={B.sm(C.navy)}>{copiedId===o.id?t.copied:t.copyLink} 🔗</button>}</>}
+                  {o.status==="rejected"&&<button onClick={()=>reactivateOrder(o.id)} style={B.sm(C.green)}>↩ {lang==="fr"?"Réactiver":"Reactivate"}</button>}
+                  <a href={waLink(cfg.waNumber,lang==="fr"?`Bonjour ${o.name}, concernant votre commande ${o.id}…`:`Hello ${o.name}, regarding your order ${o.id}…`)} target="_blank" rel="noreferrer" style={{...B.sm("#25D366"),textDecoration:"none",display:"inline-flex",gap:"0.3rem"}}>💬 WA</a>
+                  <button onClick={()=>deleteOrder(o.id)} style={B.sm(C.red)} title={t.deleteOrder}>🗑</button>
+                </div>
+              </div>);
+            })}
+          </div>}
+        </div>}
+ 
+        {adminTab==="settings"&&<div className="fade"><h2 style={{fontWeight:800,fontSize:"1.5rem",color:C.text,marginBottom:"1.75rem"}}>{t.setTitle}</h2><SettingsPanel/></div>}
+      </div>
+    </div>);
   };
-
-  // ══════════════════════════════════════
-  // RENDER
-  // ══════════════════════════════════════
-  const renderPage = () => {
-    switch(page){
-      case "home":     return <HomePage/>;
-      case "catalog":  return <CatalogPage/>;
-      case "product":  return <ProductPage/>;
-      case "cart":     return <CartPage/>;
-      case "checkout": return <CheckoutPage/>;
-      case "success":  return <SuccessPage/>;
-      case "track":    return <TrackPage/>;
-      case "contact":  return <ContactPage/>;
-      case "admin":    return adminAuth?<AdminPage/>:<AdminLoginPage/>;
-      default:         return <HomePage/>;
-    }
-  };
-
-  return(
-    <div style={{minHeight:"100vh",background:C.bg,fontFamily:"'DM Sans','Segoe UI',system-ui,sans-serif",color:C.text}}>
-      <Header/>
-      <main style={{minHeight:"calc(100vh - 68px - 220px)"}}>{renderPage()}</main>
-      {page!=="admin"&&<Footer/>}
-      {toast&&<div style={{position:"fixed",bottom:"2rem",right:"2rem",background:toast.ok?C.green:C.red,color:"#fff",padding:"0.85rem 1.5rem",borderRadius:10,fontWeight:600,fontSize:"0.9rem",boxShadow:"0 4px 16px rgba(0,0,0,0.2)",zIndex:9999,animation:"toastIn 0.3s ease",maxWidth:320}}>{toast.msg}</div>}
-    </div>
-  );
+ 
+  // RENDER PRINCIPAL
+  const renderPage=()=>{switch(page){case "home":return <HomePage/>;case "catalog":return <CatalogPage/>;case "product":return <ProductPage/>;case "cart":return <CartPage/>;case "checkout":return <CheckoutPage/>;case "success":return <SuccessPage/>;case "track":return <TrackPage/>;case "contact":return <ContactPage/>;case "admin":return adminAuth?<AdminPage/>:<AdminLoginPage/>;default:return <HomePage/>;} };
+  return(<div style={{minHeight:"100vh",background:C.bg,fontFamily:"'DM Sans','Segoe UI',system-ui,sans-serif",color:C.text}}>
+    <Header/><main style={{minHeight:"calc(100vh - 68px - 220px)"}}>{renderPage()}</main>{page!=="admin"&&<Footer/>}
+    {toast&&<div style={{position:"fixed",bottom:"2rem",right:"2rem",background:toast.ok?C.green:C.red,color:"#fff",padding:"0.85rem 1.5rem",borderRadius:10,fontWeight:600,fontSize:"0.9rem",boxShadow:"0 4px 16px rgba(0,0,0,0.2)",zIndex:9999,animation:"toastIn 0.3s ease",maxWidth:320}}>{toast.msg}</div>}
+  </div>);
 }
-
-const root = ReactDOM.createRoot(document.getElementById("root"));
+const root=ReactDOM.createRoot(document.getElementById("root"));
 root.render(<App/>);
-</script>
-</body>
-</html>
+</script></body></html>
